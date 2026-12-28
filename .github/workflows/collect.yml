@@ -1,0 +1,67 @@
+name: Collect live data
+
+on:
+  schedule:
+    - cron: '7 14 * * *'
+  workflow_dispatch:
+    inputs:
+      lists:
+        description: 'Take the lift and piste lists whatever their time stamp (for a first test in the evening)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803   # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Unpack the collector
+        run: unzip -o -q -j sloperuns-collector.zip sloperuns/collect.mjs sloperuns/feeds.json
+
+      - name: Bring back the last data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          url="https://github.com/${GITHUB_REPOSITORY}.git"
+          mkdir -p live
+          set +e
+          git -c "http.https://github.com/.extraheader=$auth" ls-remote --exit-code --heads "$url" live > /dev/null
+          found=$?
+          set -e
+          if [ "$found" -eq 0 ]; then
+            git -c "http.https://github.com/.extraheader=$auth" fetch --quiet --depth=1 "$url" live
+            git archive FETCH_HEAD | tar -x -C live
+          elif [ "$found" -ne 2 ]; then
+            echo "could not read the live branch (git ls-remote exit $found)"; exit 1
+          fi
+
+      - name: Collect
+        env:
+          LISTS: ${{ inputs.lists }}
+        run: |
+          if [ "$LISTS" = "true" ]; then node collect.mjs --lists; else node collect.mjs; fi
+
+      - name: Publish to the live branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          cd live
+          git init --quiet --initial-branch=live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit --quiet -m "Live data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git -c "http.https://github.com/.extraheader=$auth" push --quiet --force "https://github.com/${GITHUB_REPOSITORY}.git" live
