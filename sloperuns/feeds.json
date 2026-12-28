@@ -1,0 +1,3424 @@
+{
+ "v": 2,
+ "note": "Villages of the atlas, their forecast points and which resort bulletins (open-piste slugs) belong to them. \"slugs\": a village's own bulletins. \"shared\": lists that cover several resorts; a village takes only the rows whose sector label contains one of its \"sectors\" words. \"report\": where the snow depths come from, if not from those in that order.",
+ "areas": {
+  "avoriaz": {
+   "name": "Avoriaz",
+   "shared": [
+    "pds"
+   ],
+   "pins": {
+    "avoriaz": {
+     "name": "Avoriaz",
+     "lat": 46.1907,
+     "lon": 6.7765,
+     "alts": [
+      1802,
+      2030,
+      2250
+     ],
+     "slugs": [
+      "avoriaz"
+     ],
+     "sectors": [
+      "avoriaz"
+     ]
+    }
+   }
+  },
+  "morzine-les-gets": {
+   "name": "Morzine – Les Gets",
+   "shared": [
+    "pds"
+   ],
+   "pins": {
+    "morzine": {
+     "name": "Morzine",
+     "lat": 46.1769,
+     "lon": 6.7058,
+     "alts": [
+      990,
+      1490,
+      1985
+     ],
+     "slugs": [
+      "morzine"
+     ],
+     "sectors": [
+      "morzine"
+     ]
+    },
+    "les-gets": {
+     "name": "Les Gets",
+     "lat": 46.1585,
+     "lon": 6.6708,
+     "alts": [
+      1168,
+      1490,
+      1818
+     ],
+     "slugs": [
+      "les-gets"
+     ],
+     "sectors": [
+      "gets"
+     ]
+    }
+   }
+  },
+  "chatel": {
+   "name": "Châtel",
+   "shared": [
+    "pds"
+   ],
+   "pins": {
+    "chatel": {
+     "name": "Châtel",
+     "lat": 46.2667,
+     "lon": 6.8424,
+     "alts": [
+      1209,
+      1650,
+      2100
+     ],
+     "slugs": [
+      "chatel"
+     ],
+     "sectors": [
+      "chatel"
+     ]
+    }
+   }
+  },
+  "praz-de-lys": {
+   "name": "Praz de Lys – Sommand",
+   "pins": {
+    "praz-de-lys": {
+     "name": "Praz de Lys",
+     "lat": 46.1478,
+     "lon": 6.5922,
+     "alts": [
+      1458,
+      1710,
+      1960
+     ],
+     "slugs": [
+      "praz-lys-sommand"
+     ]
+    }
+   }
+  },
+  "grand-massif": {
+   "name": "Le Grand Massif",
+   "shared": [
+    "grand-massif"
+   ],
+   "pins": {
+    "flaine": {
+     "name": "Flaine",
+     "lat": 46.0034,
+     "lon": 6.6917,
+     "alts": [
+      1573,
+      2030,
+      2485
+     ],
+     "slugs": [
+      "flaine"
+     ],
+     "sectors": [
+      "flaine"
+     ]
+    },
+    "les-carroz": {
+     "name": "Les Carroz",
+     "lat": 46.0236,
+     "lon": 6.6395,
+     "alts": [
+      1105,
+      1600,
+      2104
+     ],
+     "slugs": [
+      "les-carroz"
+     ],
+     "sectors": [
+      "carroz"
+     ]
+    },
+    "samoens": {
+     "name": "Samoëns",
+     "lat": 46.0765,
+     "lon": 6.7212,
+     "alts": [
+      696,
+      1540,
+      2382
+     ],
+     "slugs": [
+      "samoens",
+      "morillon",
+      "sixt"
+     ],
+     "sectors": [
+      "samoens",
+      "morillon",
+      "sixt"
+     ]
+    }
+   }
+  },
+  "mont-saxonnex": {
+   "name": "Mont-Saxonnex",
+   "pins": {
+    "mont-saxonnex": {
+     "name": "Mont-Saxonnex",
+     "lat": 46.0495,
+     "lon": 6.4879,
+     "alts": [
+      1037,
+      1290,
+      1544
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "la-clusaz": {
+   "name": "La Clusaz",
+   "pins": {
+    "la-clusaz": {
+     "name": "La Clusaz",
+     "lat": 45.904,
+     "lon": 6.4254,
+     "alts": [
+      1053,
+      1760,
+      2476
+     ],
+     "slugs": [
+      "la-clusaz",
+      "manigod"
+     ]
+    }
+   }
+  },
+  "le-grand-bornand": {
+   "name": "Le Grand-Bornand",
+   "pins": {
+    "le-grand-bornand": {
+     "name": "Le Grand-Bornand",
+     "lat": 45.9449,
+     "lon": 6.4349,
+     "alts": [
+      933,
+      1480,
+      2028
+     ],
+     "slugs": [
+      "grandbornand"
+     ]
+    }
+   }
+  },
+  "combloux": {
+   "name": "Les Portes du Mont-Blanc",
+   "shared": [
+    "evasion-montblanc",
+    "megeve"
+   ],
+   "pins": {
+    "combloux": {
+     "name": "Combloux",
+     "lat": 45.8942,
+     "lon": 6.6233,
+     "alts": [
+      1154,
+      1540,
+      1925
+     ],
+     "slugs": [
+      "combloux",
+      "la-giettaz",
+      "portes-du-mont-blanc"
+     ],
+     "sectors": [
+      "combloux",
+      "giettaz",
+      "portes du mont blanc"
+     ]
+    }
+   }
+  },
+  "brevent-flegere": {
+   "name": "Brévent – Flégère",
+   "shared": [
+    "chamonix"
+   ],
+   "pins": {
+    "chamonix": {
+     "name": "Chamonix",
+     "lat": 45.924,
+     "lon": 6.8632,
+     "alts": [
+      1091,
+      1800,
+      2504
+     ],
+     "slugs": [],
+     "sectors": [
+      "brevent",
+      "flegere"
+     ]
+    }
+   }
+  },
+  "grands-montets": {
+   "name": "Les Grands Montets",
+   "shared": [
+    "chamonix"
+   ],
+   "pins": {
+    "argentiere": {
+     "name": "Argentière",
+     "lat": 45.9794,
+     "lon": 6.9285,
+     "alts": [
+      1242,
+      2200,
+      3148
+     ],
+     "slugs": [],
+     "sectors": [
+      "grands montets",
+      "chosalets"
+     ]
+    }
+   }
+  },
+  "balme": {
+   "name": "Balme – Le Tour – Vallorcine",
+   "shared": [
+    "chamonix"
+   ],
+   "pins": {
+    "le-tour": {
+     "name": "Le Tour",
+     "lat": 46.0041,
+     "lon": 6.9474,
+     "alts": [
+      1488,
+      1870,
+      2255
+     ],
+     "slugs": [],
+     "sectors": [
+      "balme",
+      "vormaine"
+     ]
+    }
+   }
+  },
+  "les-houches": {
+   "name": "Les Houches",
+   "shared": [
+    "chamonix"
+   ],
+   "pins": {
+    "les-houches": {
+     "name": "Les Houches",
+     "lat": 45.8896,
+     "lon": 6.7889,
+     "alts": [
+      996,
+      1440,
+      1887
+     ],
+     "slugs": [
+      "les-houches"
+     ],
+     "sectors": [
+      "houches"
+     ]
+    }
+   }
+  },
+  "megeve": {
+   "name": "Megève – Saint-Gervais",
+   "shared": [
+    "megeve",
+    "saint-gervais",
+    "evasion-montblanc"
+   ],
+   "pins": {
+    "megeve": {
+     "name": "Megève",
+     "lat": 45.8557,
+     "lon": 6.618,
+     "alts": [
+      1102,
+      1740,
+      2373
+     ],
+     "slugs": [],
+     "sectors": [
+      "megeve"
+     ],
+     "report": [
+      "megeve",
+      "evasion-montblanc"
+     ]
+    },
+    "saint-gervais": {
+     "name": "Saint-Gervais",
+     "lat": 45.8907,
+     "lon": 6.7081,
+     "alts": [
+      805,
+      1460,
+      2110
+     ],
+     "slugs": [],
+     "sectors": [
+      "saint gervais",
+      "st gervais"
+     ],
+     "report": [
+      "saint-gervais",
+      "evasion-montblanc"
+     ]
+    }
+   }
+  },
+  "les-contamines": {
+   "name": "Les Contamines – Hauteluce",
+   "shared": [
+    "evasion-montblanc",
+    "megeve"
+   ],
+   "pins": {
+    "les-contamines": {
+     "name": "Les Contamines",
+     "lat": 45.8173,
+     "lon": 6.7284,
+     "alts": [
+      1158,
+      1800,
+      2444
+     ],
+     "slugs": [
+      "les-contamines-montjoie"
+     ],
+     "sectors": [
+      "contamines"
+     ]
+    }
+   }
+  },
+  "espace-diamant": {
+   "name": "Espace Diamant",
+   "pins": {
+    "les-saisies": {
+     "name": "Les Saisies",
+     "lat": 45.7594,
+     "lon": 6.5355,
+     "alts": [
+      1661,
+      1860,
+      2054
+     ],
+     "slugs": [
+      "les-saisies",
+      "espace-diamant",
+      "crest-voland",
+      "notre-dame-de-bellecombe",
+      "praz-sur-arly",
+      "val-d-arly"
+     ]
+    }
+   }
+  },
+  "areches-beaufort": {
+   "name": "Arêches-Beaufort",
+   "pins": {
+    "areches-beaufort": {
+     "name": "Arêches-Beaufort",
+     "lat": 45.6853,
+     "lon": 6.5659,
+     "alts": [
+      1022,
+      1670,
+      2319
+     ],
+     "slugs": [
+      "areches-beaufort"
+     ]
+    }
+   }
+  },
+  "la-rosiere": {
+   "name": "La Rosière",
+   "pins": {
+    "la-rosiere": {
+     "name": "La Rosière",
+     "lat": 45.6287,
+     "lon": 6.8493,
+     "alts": [
+      1866,
+      2340,
+      2806
+     ],
+     "slugs": [
+      "sanbernardo",
+      "la-thuile"
+     ]
+    }
+   }
+  },
+  "aillons-margeriaz": {
+   "name": "Aillons-Margériaz",
+   "pins": {
+    "aillons-margeriaz": {
+     "name": "Aillons-Margériaz",
+     "lat": 45.6425,
+     "lon": 6.0544,
+     "alts": [
+      1453,
+      1640,
+      1833
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "le-semnoz": {
+   "name": "Le Semnoz",
+   "pins": {
+    "le-semnoz": {
+     "name": "Le Semnoz",
+     "lat": 45.8029,
+     "lon": 6.0973,
+     "alts": [
+      1474,
+      1580,
+      1694
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "grand-domaine": {
+   "name": "Le Grand Domaine",
+   "pins": {
+    "valmorel": {
+     "name": "Valmorel",
+     "lat": 45.4609,
+     "lon": 6.4414,
+     "alts": [
+      1345,
+      1870,
+      2404
+     ],
+     "slugs": [
+      "valmorel"
+     ],
+     "sectors": [
+      "valmorel",
+      "doucy"
+     ]
+    },
+    "saint-francois-longchamp": {
+     "name": "Saint-François-Longchamp",
+     "lat": 45.4145,
+     "lon": 6.3589,
+     "alts": [
+      1536,
+      2030,
+      2516
+     ],
+     "slugs": [
+      "saint-francois-longchamp"
+     ],
+     "sectors": [
+      "longchamp"
+     ]
+    }
+   }
+  },
+  "les-arcs": {
+   "name": "Les Arcs",
+   "pins": {
+    "les-arcs": {
+     "name": "Les Arcs",
+     "lat": 45.5725,
+     "lon": 6.7842,
+     "alts": [
+      1794,
+      2500,
+      3214
+     ],
+     "slugs": [
+      "les-arcs",
+      "peisey-vallandry"
+     ]
+    }
+   }
+  },
+  "la-plagne": {
+   "name": "La Plagne",
+   "pins": {
+    "la-plagne": {
+     "name": "La Plagne",
+     "lat": 45.5065,
+     "lon": 6.6766,
+     "alts": [
+      1974,
+      2520,
+      3058
+     ],
+     "slugs": [
+      "la-plagne"
+     ]
+    }
+   }
+  },
+  "tignes-val-disere": {
+   "name": "Tignes – Val d'Isère",
+   "pins": {
+    "tignes": {
+     "name": "Tignes",
+     "lat": 45.4682,
+     "lon": 6.9072,
+     "alts": [
+      2087,
+      2770,
+      3456
+     ],
+     "slugs": [
+      "tignes"
+     ],
+     "sectors": [
+      "tignes"
+     ]
+    },
+    "val-disere": {
+     "name": "Val d'Isère",
+     "lat": 45.4467,
+     "lon": 6.9805,
+     "alts": [
+      1840,
+      2520,
+      3195
+     ],
+     "slugs": [
+      "val-d-isere"
+     ],
+     "sectors": [
+      "val d isere"
+     ]
+    }
+   }
+  },
+  "sainte-foy": {
+   "name": "Sainte-Foy-Tarentaise",
+   "pins": {
+    "sainte-foy": {
+     "name": "Sainte-Foy",
+     "lat": 45.5771,
+     "lon": 6.894,
+     "alts": [
+      1515,
+      2070,
+      2620
+     ],
+     "slugs": [
+      "sainte-foy-tarentaise"
+     ]
+    }
+   }
+  },
+  "3-vallees": {
+   "name": "Les 3 Vallées",
+   "pins": {
+    "courchevel": {
+     "name": "Courchevel",
+     "lat": 45.4148,
+     "lon": 6.6336,
+     "alts": [
+      1757,
+      2230,
+      2702
+     ],
+     "slugs": [
+      "courchevel",
+      "la-tania"
+     ],
+     "sectors": [
+      "courchevel",
+      "tania"
+     ]
+    },
+    "meribel": {
+     "name": "Méribel",
+     "lat": 45.3921,
+     "lon": 6.5682,
+     "alts": [
+      1441,
+      2070,
+      2695
+     ],
+     "slugs": [
+      "meribel-alpina",
+      "meribel-mottaret",
+      "alpina-mottaret"
+     ],
+     "sectors": [
+      "meribel",
+      "mottaret"
+     ]
+    },
+    "les-menuires": {
+     "name": "Les Menuires",
+     "lat": 45.3235,
+     "lon": 6.5387,
+     "alts": [
+      1815,
+      2430,
+      3051
+     ],
+     "slugs": [
+      "les-menuires",
+      "saint-martin-de-belleville"
+     ],
+     "sectors": [
+      "menuires",
+      "saint martin",
+      "st martin"
+     ]
+    },
+    "val-thorens": {
+     "name": "Val Thorens",
+     "lat": 45.2958,
+     "lon": 6.579,
+     "alts": [
+      2257,
+      2740,
+      3221
+     ],
+     "slugs": [
+      "val-thorens",
+      "orelle"
+     ],
+     "sectors": [
+      "thorens",
+      "orelle"
+     ]
+    }
+   }
+  },
+  "pralognan": {
+   "name": "Pralognan-la-Vanoise",
+   "pins": {
+    "pralognan": {
+     "name": "Pralognan",
+     "lat": 45.3808,
+     "lon": 6.7223,
+     "alts": [
+      1412,
+      1880,
+      2352
+     ],
+     "slugs": [
+      "pralognan-la-vanoise"
+     ]
+    }
+   }
+  },
+  "aussois": {
+   "name": "Aussois",
+   "pins": {
+    "aussois": {
+     "name": "Aussois",
+     "lat": 45.2317,
+     "lon": 6.7394,
+     "alts": [
+      1532,
+      2110,
+      2693
+     ],
+     "slugs": [
+      "aussois"
+     ]
+    }
+   }
+  },
+  "bonneval": {
+   "name": "Bonneval-sur-Arc",
+   "pins": {
+    "bonneval": {
+     "name": "Bonneval-sur-Arc",
+     "lat": 45.373,
+     "lon": 7.0517,
+     "alts": [
+      1796,
+      2370,
+      2948
+     ],
+     "slugs": [
+      "bonneval-sur-arc"
+     ]
+    }
+   }
+  },
+  "le-planolet": {
+   "name": "Le Planolet",
+   "pins": {
+    "le-planolet": {
+     "name": "Le Planolet",
+     "lat": 45.368,
+     "lon": 5.8374,
+     "alts": [
+      1100,
+      1190,
+      1272
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "chamrousse": {
+   "name": "Chamrousse",
+   "pins": {
+    "chamrousse": {
+     "name": "Chamrousse",
+     "lat": 45.1244,
+     "lon": 5.8787,
+     "alts": [
+      1650,
+      1950,
+      2246
+     ],
+     "slugs": [
+      "chamrousse"
+     ]
+    }
+   }
+  },
+  "les-7-laux": {
+   "name": "Les 7 Laux",
+   "pins": {
+    "les-7-laux": {
+     "name": "Les 7 Laux",
+     "lat": 45.2562,
+     "lon": 5.9954,
+     "alts": [
+      1333,
+      1850,
+      2373
+     ],
+     "slugs": [
+      "sept-laux"
+     ]
+    }
+   }
+  },
+  "collet-dallevard": {
+   "name": "Le Collet d'Allevard",
+   "pins": {
+    "collet-dallevard": {
+     "name": "Le Collet d'Allevard",
+     "lat": 45.3957,
+     "lon": 6.1177,
+     "alts": [
+      1462,
+      1770,
+      2086
+     ],
+     "slugs": [
+      "collet-allevard"
+     ]
+    }
+   }
+  },
+  "alpe-dhuez": {
+   "name": "Alpe d'Huez Grand Domaine",
+   "shared": [
+    "alpe-d-huez-gd",
+    "alpe-d-huez-gd-oz"
+   ],
+   "pins": {
+    "alpe-dhuez": {
+     "name": "L'Alpe d'Huez",
+     "lat": 45.0908,
+     "lon": 6.0652,
+     "alts": [
+      1781,
+      2550,
+      3314
+     ],
+     "slugs": [
+      "alpe-d-huez",
+      "auris"
+     ],
+     "sectors": [
+      "huez",
+      "auris",
+      "villard reculas"
+     ]
+    },
+    "vaujany": {
+     "name": "Vaujany",
+     "lat": 45.1574,
+     "lon": 6.079,
+     "alts": [
+      1230,
+      2160,
+      3096
+     ],
+     "slugs": [
+      "vaujany"
+     ],
+     "sectors": [
+      "vaujany",
+      "oz"
+     ]
+    }
+   }
+  },
+  "sybelles": {
+   "name": "Les Sybelles",
+   "shared": [
+    "sybelles"
+   ],
+   "pins": {
+    "la-toussuire": {
+     "name": "La Toussuire",
+     "lat": 45.2547,
+     "lon": 6.2569,
+     "alts": [
+      1706,
+      2000,
+      2290
+     ],
+     "slugs": [
+      "la-toussuire"
+     ],
+     "sectors": [
+      "toussuire",
+      "bottieres"
+     ]
+    },
+    "le-corbier": {
+     "name": "Le Corbier",
+     "lat": 45.241,
+     "lon": 6.2669,
+     "alts": [
+      1568,
+      1970,
+      2373
+     ],
+     "slugs": [
+      "le-corbier",
+      "saint-jean"
+     ],
+     "sectors": [
+      "corbier",
+      "saint jean",
+      "st jean"
+     ]
+    },
+    "saint-sorlin": {
+     "name": "Saint-Sorlin-d'Arves",
+     "lat": 45.22,
+     "lon": 6.2313,
+     "alts": [
+      1511,
+      2050,
+      2588
+     ],
+     "slugs": [
+      "saint-sorlin",
+      "saint-colomban"
+     ],
+     "sectors": [
+      "saint sorlin",
+      "st sorlin",
+      "saint colomban",
+      "st colomban"
+     ]
+    }
+   }
+  },
+  "les-karellis": {
+   "name": "Les Karellis",
+   "pins": {
+    "les-karellis": {
+     "name": "Les Karellis",
+     "lat": 45.2272,
+     "lon": 6.4047,
+     "alts": [
+      1600,
+      2040,
+      2484
+     ],
+     "slugs": [
+      "les-karellis"
+     ]
+    }
+   }
+  },
+  "val-cenis": {
+   "name": "Val Cenis",
+   "pins": {
+    "val-cenis": {
+     "name": "Val Cenis",
+     "lat": 45.2841,
+     "lon": 6.8789,
+     "alts": [
+      1397,
+      2070,
+      2737
+     ],
+     "slugs": [
+      "val-cenis"
+     ]
+    }
+   }
+  },
+  "la-norma": {
+   "name": "La Norma",
+   "pins": {
+    "la-norma": {
+     "name": "La Norma",
+     "lat": 45.2012,
+     "lon": 6.6975,
+     "alts": [
+      1359,
+      2040,
+      2724
+     ],
+     "slugs": [
+      "la-norma"
+     ]
+    }
+   }
+  },
+  "galibier-thabor": {
+   "name": "Galibier-Thabor",
+   "shared": [
+    "galibier-thabor"
+   ],
+   "pins": {
+    "valloire": {
+     "name": "Valloire",
+     "lat": 45.1648,
+     "lon": 6.4309,
+     "alts": [
+      1405,
+      1960,
+      2525
+     ],
+     "slugs": [
+      "valloire"
+     ],
+     "sectors": [
+      "valloire"
+     ]
+    },
+    "valmeinier": {
+     "name": "Valmeinier",
+     "lat": 45.1717,
+     "lon": 6.4929,
+     "alts": [
+      1752,
+      2250,
+      2741
+     ],
+     "slugs": [
+      "valmeinier"
+     ],
+     "sectors": [
+      "valmeinier"
+     ]
+    }
+   }
+  },
+  "valfrejus": {
+   "name": "Valfréjus",
+   "pins": {
+    "valfrejus": {
+     "name": "Valfréjus",
+     "lat": 45.1726,
+     "lon": 6.6523,
+     "alts": [
+      1554,
+      2140,
+      2726
+     ],
+     "slugs": [
+      "valfrejus"
+     ]
+    }
+   }
+  },
+  "villard-correncon": {
+   "name": "Villard-de-Lans – Corrençon",
+   "pins": {
+    "villard-de-lans": {
+     "name": "Villard-de-Lans",
+     "lat": 45.0448,
+     "lon": 5.5597,
+     "alts": [
+      1152,
+      1600,
+      2056
+     ],
+     "slugs": [
+      "villard-de-lans"
+     ]
+    }
+   }
+  },
+  "lans-en-vercors": {
+   "name": "Lans-en-Vercors",
+   "pins": {
+    "lans-en-vercors": {
+     "name": "Lans-en-Vercors",
+     "lat": 45.112,
+     "lon": 5.6102,
+     "alts": [
+      1419,
+      1600,
+      1789
+     ],
+     "slugs": [
+      "lans-en-vercors"
+     ]
+    }
+   }
+  },
+  "autrans": {
+   "name": "Autrans – La Sure",
+   "pins": {
+    "autrans": {
+     "name": "Autrans",
+     "lat": 45.227,
+     "lon": 5.581,
+     "alts": [
+      1262,
+      1430,
+      1607
+     ],
+     "slugs": [
+      "autrans-meaudre"
+     ]
+    }
+   }
+  },
+  "gresse-en-vercors": {
+   "name": "Gresse-en-Vercors",
+   "pins": {
+    "gresse-en-vercors": {
+     "name": "Gresse-en-Vercors",
+     "lat": 44.8917,
+     "lon": 5.5489,
+     "alts": [
+      1248,
+      1470,
+      1696
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "alpe-du-grand-serre": {
+   "name": "L'Alpe du Grand Serre",
+   "pins": {
+    "alpe-du-grand-serre": {
+     "name": "L'Alpe du Grand Serre",
+     "lat": 45.022,
+     "lon": 5.8635,
+     "alts": [
+      1363,
+      1760,
+      2166
+     ],
+     "slugs": [
+      "alpe-du-grand-serre"
+     ]
+    }
+   }
+  },
+  "les-2-alpes": {
+   "name": "Les 2 Alpes",
+   "pins": {
+    "les-2-alpes": {
+     "name": "Les 2 Alpes",
+     "lat": 45.0092,
+     "lon": 6.1262,
+     "alts": [
+      1655,
+      2580,
+      3511
+     ],
+     "slugs": [
+      "deux-alpes"
+     ]
+    }
+   }
+  },
+  "la-grave": {
+   "name": "La Grave – La Meije",
+   "pins": {
+    "la-grave": {
+     "name": "La Grave",
+     "lat": 45.0443,
+     "lon": 6.3032,
+     "alts": [
+      1457,
+      2500,
+      3543
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "serre-chevalier": {
+   "name": "Serre Chevalier",
+   "pins": {
+    "serre-chevalier": {
+     "name": "Serre Chevalier",
+     "lat": 44.9329,
+     "lon": 6.5874,
+     "alts": [
+      1357,
+      2060,
+      2764
+     ],
+     "slugs": [
+      "serre-chevalier"
+     ]
+    }
+   }
+  },
+  "puy-saint-vincent": {
+   "name": "Puy-Saint-Vincent",
+   "pins": {
+    "puy-saint-vincent": {
+     "name": "Puy-Saint-Vincent",
+     "lat": 44.8201,
+     "lon": 6.491,
+     "alts": [
+      1597,
+      2130,
+      2665
+     ],
+     "slugs": [
+      "puy-saint-vincent"
+     ]
+    }
+   }
+  },
+  "orcieres": {
+   "name": "Orcières Merlette",
+   "pins": {
+    "orcieres": {
+     "name": "Orcières Merlette",
+     "lat": 44.6974,
+     "lon": 6.3218,
+     "alts": [
+      1827,
+      2280,
+      2732
+     ],
+     "slugs": [
+      "orcieres-1850"
+     ]
+    }
+   }
+  },
+  "devoluy": {
+   "name": "Le Dévoluy",
+   "pins": {
+    "superdevoluy": {
+     "name": "SuperDévoluy",
+     "lat": 44.6759,
+     "lon": 5.9268,
+     "alts": [
+      1490,
+      1990,
+      2496
+     ],
+     "slugs": [
+      "super-devoluy"
+     ]
+    }
+   }
+  },
+  "montgenevre": {
+   "name": "Montgenèvre",
+   "pins": {
+    "montgenevre": {
+     "name": "Montgenèvre",
+     "lat": 44.9303,
+     "lon": 6.7244,
+     "alts": [
+      1846,
+      2210,
+      2581
+     ],
+     "slugs": [
+      "montgenevre"
+     ]
+    }
+   }
+  },
+  "molines-saint-veran": {
+   "name": "Molines – Saint-Véran",
+   "pins": {
+    "molines-saint-veran": {
+     "name": "Molines – Saint-Véran",
+     "lat": 44.7214,
+     "lon": 6.8477,
+     "alts": [
+      1739,
+      2270,
+      2805
+     ],
+     "slugs": [
+      "queyras"
+     ]
+    }
+   }
+  },
+  "vars-risoul": {
+   "name": "La Forêt Blanche",
+   "shared": [
+    "foretblanche"
+   ],
+   "pins": {
+    "vars": {
+     "name": "Vars",
+     "lat": 44.5727,
+     "lon": 6.6785,
+     "alts": [
+      1862,
+      2300,
+      2728
+     ],
+     "slugs": [
+      "vars"
+     ],
+     "sectors": [
+      "vars"
+     ]
+    },
+    "risoul": {
+     "name": "Risoul",
+     "lat": 44.6209,
+     "lon": 6.6341,
+     "alts": [
+      1875,
+      2210,
+      2547
+     ],
+     "slugs": [
+      "risoul"
+     ],
+     "sectors": [
+      "risoul"
+     ]
+    }
+   }
+  },
+  "les-orres": {
+   "name": "Les Orres",
+   "pins": {
+    "les-orres": {
+     "name": "Les Orres",
+     "lat": 44.492,
+     "lon": 6.5576,
+     "alts": [
+      1660,
+      2180,
+      2702
+     ],
+     "slugs": [
+      "les-orres"
+     ]
+    }
+   }
+  },
+  "champery-morgins": {
+   "name": "Champéry – Les Crosets – Morgins",
+   "pins": {
+    "champery": {
+     "name": "Champéry",
+     "lat": 46.175,
+     "lon": 6.8712,
+     "alts": [
+      1036,
+      1590,
+      2145
+     ],
+     "slugs": []
+    },
+    "morgins": {
+     "name": "Morgins",
+     "lat": 46.2371,
+     "lon": 6.8511,
+     "alts": [
+      1349,
+      1800,
+      2249
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "villars-diablerets": {
+   "name": "Villars – Gryon – Les Diablerets",
+   "pins": {
+    "villars": {
+     "name": "Villars",
+     "lat": 46.2955,
+     "lon": 7.0568,
+     "alts": [
+      1260,
+      1680,
+      2100
+     ],
+     "slugs": []
+    },
+    "les-diablerets": {
+     "name": "Les Diablerets",
+     "lat": 46.3462,
+     "lon": 7.1545,
+     "alts": [
+      1167,
+      1560,
+      1947
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "glacier-3000": {
+   "name": "Glacier 3000",
+   "pins": {
+    "glacier-3000": {
+     "name": "Glacier 3000",
+     "lat": 46.3541,
+     "lon": 7.2054,
+     "alts": [
+      1542,
+      2240,
+      2931
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "leysin": {
+   "name": "Leysin",
+   "pins": {
+    "leysin": {
+     "name": "Leysin",
+     "lat": 46.3474,
+     "lon": 7.0174,
+     "alts": [
+      1324,
+      1760,
+      2194
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "4-vallees": {
+   "name": "4 Vallées",
+   "pins": {
+    "verbier": {
+     "name": "Verbier",
+     "lat": 46.0936,
+     "lon": 7.2336,
+     "alts": [
+      1525,
+      2420,
+      3305
+     ],
+     "slugs": []
+    },
+    "nendaz": {
+     "name": "Nendaz",
+     "lat": 46.1798,
+     "lon": 7.2912,
+     "alts": [
+      1386,
+      2010,
+      2628
+     ],
+     "slugs": []
+    },
+    "veysonnaz": {
+     "name": "Veysonnaz",
+     "lat": 46.1955,
+     "lon": 7.343,
+     "alts": [
+      1357,
+      2010,
+      2656
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "grimentz-zinal": {
+   "name": "Grimentz – Zinal",
+   "pins": {
+    "grimentz": {
+     "name": "Grimentz",
+     "lat": 46.1763,
+     "lon": 7.5739,
+     "alts": [
+      1594,
+      2230,
+      2873
+     ],
+     "slugs": []
+    },
+    "zinal": {
+     "name": "Zinal",
+     "lat": 46.1356,
+     "lon": 7.6246,
+     "alts": [
+      1659,
+      2260,
+      2868
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "zermatt-cervinia": {
+   "name": "Zermatt – Breuil-Cervinia",
+   "pins": {
+    "zermatt": {
+     "name": "Zermatt",
+     "lat": 46.0221,
+     "lon": 7.7532,
+     "alts": [
+      1636,
+      2750,
+      3872
+     ],
+     "slugs": []
+    },
+    "cervinia": {
+     "name": "Breuil-Cervinia",
+     "lat": 45.9343,
+     "lon": 7.6337,
+     "alts": [
+      2018,
+      2740,
+      3462
+     ],
+     "slugs": [
+      "cervinia"
+     ]
+    },
+    "valtournenche": {
+     "name": "Valtournenche",
+     "lat": 45.8882,
+     "lon": 7.624,
+     "alts": [
+      1558,
+      2220,
+      2891
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "saas-fee": {
+   "name": "Saas-Fee",
+   "pins": {
+    "saas-fee": {
+     "name": "Saas-Fee",
+     "lat": 46.1061,
+     "lon": 7.9282,
+     "alts": [
+      1780,
+      2670,
+      3556
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "crans-montana": {
+   "name": "Crans-Montana",
+   "pins": {
+    "crans-montana": {
+     "name": "Crans-Montana",
+     "lat": 46.3129,
+     "lon": 7.4792,
+     "alts": [
+      1528,
+      2200,
+      2878
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "adelboden-lenk": {
+   "name": "Adelboden – Lenk",
+   "pins": {
+    "adelboden": {
+     "name": "Adelboden",
+     "lat": 46.4878,
+     "lon": 7.5601,
+     "alts": [
+      1263,
+      1730,
+      2193
+     ],
+     "slugs": []
+    },
+    "lenk": {
+     "name": "Lenk",
+     "lat": 46.442,
+     "lon": 7.4571,
+     "alts": [
+      1072,
+      1590,
+      2099
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "aletsch": {
+   "name": "Aletsch Arena",
+   "pins": {
+    "bettmeralp": {
+     "name": "Bettmeralp",
+     "lat": 46.3918,
+     "lon": 8.0627,
+     "alts": [
+      1984,
+      2330,
+      2684
+     ],
+     "slugs": []
+    },
+    "riederalp": {
+     "name": "Riederalp",
+     "lat": 46.3777,
+     "lon": 8.0269,
+     "alts": [
+      1926,
+      2080,
+      2237
+     ],
+     "slugs": []
+    },
+    "fiesch": {
+     "name": "Fiesch",
+     "lat": 46.4061,
+     "lon": 8.1338,
+     "alts": [
+      1062,
+      1970,
+      2869
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "gstaad": {
+   "name": "Gstaad",
+   "pins": {
+    "gstaad": {
+     "name": "Gstaad",
+     "lat": 46.4676,
+     "lon": 7.2821,
+     "alts": [
+      1042,
+      1600,
+      2152
+     ],
+     "slugs": []
+    },
+    "schoenried": {
+     "name": "Schönried",
+     "lat": 46.5035,
+     "lon": 7.2932,
+     "alts": [
+      1232,
+      1590,
+      1946
+     ],
+     "slugs": []
+    },
+    "zweisimmen": {
+     "name": "Zweisimmen",
+     "lat": 46.551,
+     "lon": 7.3744,
+     "alts": [
+      944,
+      1470,
+      2003
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "grindelwald-wengen": {
+   "name": "Grindelwald – Wengen",
+   "pins": {
+    "grindelwald": {
+     "name": "Grindelwald",
+     "lat": 46.625,
+     "lon": 8.0418,
+     "alts": [
+      1061,
+      1780,
+      2497
+     ],
+     "slugs": []
+    },
+    "wengen": {
+     "name": "Wengen",
+     "lat": 46.607,
+     "lon": 7.9235,
+     "alts": [
+      1287,
+      1840,
+      2394
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "murren": {
+   "name": "Mürren – Schilthorn",
+   "pins": {
+    "murren": {
+     "name": "Mürren",
+     "lat": 46.558,
+     "lon": 7.8911,
+     "alts": [
+      1638,
+      2290,
+      2949
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "engelberg": {
+   "name": "Engelberg – Titlis",
+   "pins": {
+    "engelberg": {
+     "name": "Engelberg",
+     "lat": 46.8162,
+     "lon": 8.3966,
+     "alts": [
+      997,
+      2020,
+      3038
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "hasliberg": {
+   "name": "Meiringen – Hasliberg",
+   "pins": {
+    "hasliberg": {
+     "name": "Hasliberg",
+     "lat": 46.7452,
+     "lon": 8.195,
+     "alts": [
+      1166,
+      1800,
+      2433
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "andermatt-sedrun": {
+   "name": "Andermatt – Sedrun – Disentis",
+   "pins": {
+    "andermatt": {
+     "name": "Andermatt",
+     "lat": 46.6378,
+     "lon": 8.5954,
+     "alts": [
+      1437,
+      2200,
+      2958
+     ],
+     "slugs": []
+    },
+    "sedrun": {
+     "name": "Sedrun",
+     "lat": 46.6692,
+     "lon": 8.7437,
+     "alts": [
+      1443,
+      1870,
+      2305
+     ],
+     "slugs": []
+    },
+    "disentis": {
+     "name": "Disentis",
+     "lat": 46.7009,
+     "lon": 8.841,
+     "alts": [
+      1223,
+      2000,
+      2770
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "laax": {
+   "name": "Flims – Laax – Falera",
+   "pins": {
+    "laax": {
+     "name": "Laax",
+     "lat": 46.8224,
+     "lon": 9.2563,
+     "alts": [
+      1162,
+      2070,
+      2974
+     ],
+     "slugs": []
+    },
+    "flims": {
+     "name": "Flims",
+     "lat": 46.8341,
+     "lon": 9.2815,
+     "alts": [
+      1093,
+      1950,
+      2808
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "arosa-lenzerheide": {
+   "name": "Arosa Lenzerheide",
+   "pins": {
+    "arosa": {
+     "name": "Arosa",
+     "lat": 46.7829,
+     "lon": 9.6783,
+     "alts": [
+      1746,
+      2300,
+      2856
+     ],
+     "slugs": []
+    },
+    "lenzerheide": {
+     "name": "Lenzerheide",
+     "lat": 46.7314,
+     "lon": 9.5564,
+     "alts": [
+      1497,
+      2040,
+      2580
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "davos-klosters": {
+   "name": "Davos Klosters",
+   "pins": {
+    "davos": {
+     "name": "Davos",
+     "lat": 46.7917,
+     "lon": 9.8221,
+     "alts": [
+      1534,
+      2180,
+      2821
+     ],
+     "slugs": []
+    },
+    "klosters": {
+     "name": "Klosters",
+     "lat": 46.869,
+     "lon": 9.8804,
+     "alts": [
+      1188,
+      2010,
+      2826
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "st-moritz": {
+   "name": "St. Moritz – Corviglia",
+   "pins": {
+    "st-moritz": {
+     "name": "St. Moritz",
+     "lat": 46.4988,
+     "lon": 9.8378,
+     "alts": [
+      1847,
+      2430,
+      3021
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "corvatsch": {
+   "name": "Corvatsch – Furtschellas",
+   "pins": {
+    "silvaplana": {
+     "name": "Silvaplana",
+     "lat": 46.4569,
+     "lon": 9.8121,
+     "alts": [
+      1826,
+      2560,
+      3297
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "scuol": {
+   "name": "Scuol – Motta Naluns",
+   "pins": {
+    "scuol": {
+     "name": "Scuol",
+     "lat": 46.7953,
+     "lon": 10.2891,
+     "alts": [
+      1292,
+      2040,
+      2792
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "flumserberg": {
+   "name": "Flumserberg",
+   "pins": {
+    "flumserberg": {
+     "name": "Flumserberg",
+     "lat": 47.0928,
+     "lon": 9.2847,
+     "alts": [
+      1359,
+      1790,
+      2218
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "pizol": {
+   "name": "Pizol",
+   "pins": {
+    "pizol": {
+     "name": "Pizol",
+     "lat": 47.0289,
+     "lon": 9.4321,
+     "alts": [
+      536,
+      1390,
+      2250
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "fellhorn-kanzelwand": {
+   "name": "Fellhorn – Kanzelwand",
+   "pins": {
+    "kanzelwand": {
+     "name": "Kanzelwand",
+     "lat": 47.3559,
+     "lon": 10.1852,
+     "alts": [
+      1083,
+      1520,
+      1959
+     ],
+     "slugs": []
+    },
+    "fellhorn": {
+     "name": "Fellhorn",
+     "lat": 47.3525,
+     "lon": 10.2628,
+     "alts": [
+      918,
+      1440,
+      1965
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "damuels-mellau": {
+   "name": "Damüls – Mellau",
+   "pins": {
+    "damuels": {
+     "name": "Damüls",
+     "lat": 47.2807,
+     "lon": 9.8882,
+     "alts": [
+      1454,
+      1740,
+      2024
+     ],
+     "slugs": []
+    },
+    "mellau": {
+     "name": "Mellau",
+     "lat": 47.3461,
+     "lon": 9.8885,
+     "alts": [
+      705,
+      1240,
+      1772
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "ski-arlberg": {
+   "name": "Ski Arlberg",
+   "pins": {
+    "st-anton": {
+     "name": "St. Anton",
+     "lat": 47.1287,
+     "lon": 10.2631,
+     "alts": [
+      1307,
+      1970,
+      2642
+     ],
+     "slugs": []
+    },
+    "lech": {
+     "name": "Lech",
+     "lat": 47.208,
+     "lon": 10.1424,
+     "alts": [
+      1447,
+      1940,
+      2441
+     ],
+     "slugs": []
+    },
+    "zuers": {
+     "name": "Zürs",
+     "lat": 47.1682,
+     "lon": 10.1648,
+     "alts": [
+      1714,
+      2070,
+      2428
+     ],
+     "slugs": []
+    },
+    "warth": {
+     "name": "Warth",
+     "lat": 47.258,
+     "lon": 10.1823,
+     "alts": [
+      1495,
+      1770,
+      2051
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "silvretta-montafon": {
+   "name": "Silvretta Montafon",
+   "pins": {
+    "schruns": {
+     "name": "Schruns",
+     "lat": 47.0797,
+     "lon": 9.9235,
+     "alts": [
+      689,
+      1500,
+      2319
+     ],
+     "slugs": []
+    },
+    "st-gallenkirch": {
+     "name": "St. Gallenkirch",
+     "lat": 47.0222,
+     "lon": 9.9646,
+     "alts": [
+      817,
+      1620,
+      2421
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "ischgl-samnaun": {
+   "name": "Ischgl – Samnaun",
+   "pins": {
+    "samnaun": {
+     "name": "Samnaun",
+     "lat": 46.9514,
+     "lon": 10.3747,
+     "alts": [
+      1771,
+      2320,
+      2868
+     ],
+     "slugs": []
+    },
+    "ischgl": {
+     "name": "Ischgl",
+     "lat": 47.0101,
+     "lon": 10.288,
+     "alts": [
+      1352,
+      2110,
+      2866
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "galtuer": {
+   "name": "Galtür",
+   "pins": {
+    "galtuer": {
+     "name": "Galtür",
+     "lat": 46.9647,
+     "lon": 10.1605,
+     "alts": [
+      1647,
+      1970,
+      2295
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "serfaus-fiss-ladis": {
+   "name": "Serfaus – Fiss – Ladis",
+   "pins": {
+    "serfaus": {
+     "name": "Serfaus",
+     "lat": 47.0404,
+     "lon": 10.5964,
+     "alts": [
+      1433,
+      2120,
+      2817
+     ],
+     "slugs": []
+    },
+    "fiss": {
+     "name": "Fiss",
+     "lat": 47.0567,
+     "lon": 10.6136,
+     "alts": [
+      1466,
+      2030,
+      2588
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "nauders": {
+   "name": "Nauders",
+   "pins": {
+    "nauders": {
+     "name": "Nauders",
+     "lat": 46.875,
+     "lon": 10.5094,
+     "alts": [
+      1412,
+      2070,
+      2734
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "soelden": {
+   "name": "Sölden",
+   "pins": {
+    "soelden": {
+     "name": "Sölden",
+     "lat": 46.9725,
+     "lon": 11.0087,
+     "alts": [
+      1346,
+      2300,
+      3249
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "obergurgl-hochgurgl": {
+   "name": "Obergurgl – Hochgurgl",
+   "pins": {
+    "obergurgl": {
+     "name": "Obergurgl",
+     "lat": 46.8695,
+     "lon": 11.0269,
+     "alts": [
+      1905,
+      2460,
+      3024
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "pitztal": {
+   "name": "Pitztaler Gletscher – Rifflsee",
+   "pins": {
+    "pitztal": {
+     "name": "Pitztaler Gletscher",
+     "lat": 46.9583,
+     "lon": 10.8714,
+     "alts": [
+      1728,
+      2580,
+      3427
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "stubaier-gletscher": {
+   "name": "Stubaier Gletscher",
+   "pins": {
+    "stubai": {
+     "name": "Stubaier Gletscher",
+     "lat": 47.0108,
+     "lon": 11.1549,
+     "alts": [
+      1741,
+      2470,
+      3208
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "axamer-lizum": {
+   "name": "Axamer Lizum",
+   "pins": {
+    "axamer-lizum": {
+     "name": "Axamer Lizum",
+     "lat": 47.1954,
+     "lon": 11.3021,
+     "alts": [
+      1557,
+      1950,
+      2334
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "kuehtai": {
+   "name": "Kühtai",
+   "pins": {
+    "kuehtai": {
+     "name": "Kühtai",
+     "lat": 47.2144,
+     "lon": 11.0235,
+     "alts": [
+      2019,
+      2260,
+      2507
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "mayrhofen": {
+   "name": "Mayrhofen – Hippach",
+   "pins": {
+    "mayrhofen": {
+     "name": "Mayrhofen",
+     "lat": 47.1634,
+     "lon": 11.8606,
+     "alts": [
+      646,
+      1520,
+      2400
+     ],
+     "slugs": []
+    },
+    "lanersbach": {
+     "name": "Tux-Lanersbach",
+     "lat": 47.1537,
+     "lon": 11.7248,
+     "alts": [
+      1288,
+      1880,
+      2468
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "hintertux": {
+   "name": "Hintertuxer Gletscher",
+   "pins": {
+    "hintertux": {
+     "name": "Hintertux",
+     "lat": 47.1068,
+     "lon": 11.675,
+     "alts": [
+      1501,
+      2370,
+      3245
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "zillertal-arena": {
+   "name": "Zillertal Arena",
+   "pins": {
+    "zell-am-ziller": {
+     "name": "Zell am Ziller",
+     "lat": 47.2372,
+     "lon": 11.8994,
+     "alts": [
+      572,
+      1540,
+      2501
+     ],
+     "slugs": []
+    },
+    "gerlos": {
+     "name": "Gerlos",
+     "lat": 47.2261,
+     "lon": 12.0345,
+     "alts": [
+      1253,
+      1880,
+      2501
+     ],
+     "slugs": []
+    },
+    "koenigsleiten": {
+     "name": "Königsleiten",
+     "lat": 47.2508,
+     "lon": 12.1222,
+     "alts": [
+      1590,
+      1950,
+      2301
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "hochzillertal": {
+   "name": "Hochzillertal – Hochfügen",
+   "pins": {
+    "kaltenbach": {
+     "name": "Kaltenbach",
+     "lat": 47.2892,
+     "lon": 11.8729,
+     "alts": [
+      553,
+      1460,
+      2374
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "kitzski": {
+   "name": "KitzSki",
+   "pins": {
+    "kitzbuehel": {
+     "name": "Kitzbühel",
+     "lat": 47.4434,
+     "lon": 12.3861,
+     "alts": [
+      790,
+      1380,
+      1968
+     ],
+     "slugs": []
+    },
+    "kirchberg": {
+     "name": "Kirchberg",
+     "lat": 47.439,
+     "lon": 12.3252,
+     "alts": [
+      880,
+      1420,
+      1968
+     ],
+     "slugs": []
+    },
+    "jochberg": {
+     "name": "Jochberg",
+     "lat": 47.3776,
+     "lon": 12.4182,
+     "alts": [
+      931,
+      1460,
+      1992
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "skiwelt": {
+   "name": "SkiWelt Wilder Kaiser – Brixental",
+   "pins": {
+    "soell": {
+     "name": "Söll",
+     "lat": 47.4963,
+     "lon": 12.1983,
+     "alts": [
+      732,
+      1280,
+      1828
+     ],
+     "slugs": []
+    },
+    "ellmau": {
+     "name": "Ellmau",
+     "lat": 47.5078,
+     "lon": 12.2931,
+     "alts": [
+      814,
+      1240,
+      1674
+     ],
+     "slugs": []
+    },
+    "westendorf": {
+     "name": "Westendorf",
+     "lat": 47.4275,
+     "lon": 12.2141,
+     "alts": [
+      790,
+      1330,
+      1865
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "alpbachtal-wildschoenau": {
+   "name": "Ski Juwel Alpbachtal – Wildschönau",
+   "pins": {
+    "alpbach": {
+     "name": "Alpbach",
+     "lat": 47.3985,
+     "lon": 11.9462,
+     "alts": [
+      990,
+      1510,
+      2031
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "saalbach": {
+   "name": "Skicircus Saalbach – Hinterglemm – Leogang – Fieberbrunn",
+   "pins": {
+    "fieberbrunn": {
+     "name": "Fieberbrunn",
+     "lat": 47.4668,
+     "lon": 12.5515,
+     "alts": [
+      834,
+      1420,
+      1999
+     ],
+     "slugs": []
+    },
+    "saalbach": {
+     "name": "Saalbach",
+     "lat": 47.3902,
+     "lon": 12.64,
+     "alts": [
+      984,
+      1500,
+      2013
+     ],
+     "slugs": []
+    },
+    "hinterglemm": {
+     "name": "Hinterglemm",
+     "lat": 47.3769,
+     "lon": 12.5944,
+     "alts": [
+      1054,
+      1570,
+      2090
+     ],
+     "slugs": []
+    },
+    "leogang": {
+     "name": "Leogang",
+     "lat": 47.4393,
+     "lon": 12.7188,
+     "alts": [
+      834,
+      1370,
+      1905
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "zell-am-see": {
+   "name": "Zell am See – Schmittenhöhe",
+   "pins": {
+    "zell-am-see": {
+     "name": "Zell am See",
+     "lat": 47.3235,
+     "lon": 12.7941,
+     "alts": [
+      775,
+      1370,
+      1963
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "kaprun": {
+   "name": "Kaprun – Kitzsteinhorn",
+   "pins": {
+    "kaprun": {
+     "name": "Kaprun",
+     "lat": 47.2737,
+     "lon": 12.7567,
+     "alts": [
+      765,
+      1890,
+      3024
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "hochkoenig": {
+   "name": "Hochkönig",
+   "pins": {
+    "maria-alm": {
+     "name": "Maria Alm",
+     "lat": 47.404,
+     "lon": 12.9043,
+     "alts": [
+      801,
+      1350,
+      1890
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "snow-space": {
+   "name": "Snow Space Salzburg",
+   "pins": {
+    "flachau": {
+     "name": "Flachau",
+     "lat": 47.3432,
+     "lon": 13.3894,
+     "alts": [
+      925,
+      1400,
+      1876
+     ],
+     "slugs": []
+    },
+    "wagrain": {
+     "name": "Wagrain",
+     "lat": 47.3282,
+     "lon": 13.2997,
+     "alts": [
+      856,
+      1420,
+      1976
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "zauchensee": {
+   "name": "Zauchensee – Flachauwinkl",
+   "pins": {
+    "zauchensee": {
+     "name": "Zauchensee",
+     "lat": 47.2919,
+     "lon": 13.4572,
+     "alts": [
+      1353,
+      1730,
+      2109
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "gastein": {
+   "name": "Gastein",
+   "pins": {
+    "bad-gastein": {
+     "name": "Bad Gastein",
+     "lat": 47.1105,
+     "lon": 13.1315,
+     "alts": [
+      1089,
+      1660,
+      2238
+     ],
+     "slugs": []
+    },
+    "bad-hofgastein": {
+     "name": "Bad Hofgastein",
+     "lat": 47.1678,
+     "lon": 13.0982,
+     "alts": [
+      840,
+      1570,
+      2298
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "obertauern": {
+   "name": "Obertauern",
+   "pins": {
+    "obertauern": {
+     "name": "Obertauern",
+     "lat": 47.2489,
+     "lon": 13.5585,
+     "alts": [
+      1743,
+      2020,
+      2300
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "schladming": {
+   "name": "Schladming – 4 Berge",
+   "pins": {
+    "schladming": {
+     "name": "Schladming",
+     "lat": 47.3929,
+     "lon": 13.6932,
+     "alts": [
+      740,
+      1320,
+      1904
+     ],
+     "slugs": []
+    },
+    "haus": {
+     "name": "Haus im Ennstal",
+     "lat": 47.4062,
+     "lon": 13.7666,
+     "alts": [
+      813,
+      1410,
+      2004
+     ],
+     "slugs": []
+    },
+    "pichl": {
+     "name": "Pichl – Reiteralm",
+     "lat": 47.3885,
+     "lon": 13.5977,
+     "alts": [
+      782,
+      1320,
+      1858
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "nassfeld": {
+   "name": "Nassfeld",
+   "pins": {
+    "nassfeld": {
+     "name": "Nassfeld",
+     "lat": 46.6109,
+     "lon": 13.2785,
+     "alts": [
+      614,
+      1300,
+      1996
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "bad-kleinkirchheim": {
+   "name": "Bad Kleinkirchheim",
+   "pins": {
+    "bad-kleinkirchheim": {
+     "name": "Bad Kleinkirchheim",
+     "lat": 46.8124,
+     "lon": 13.7838,
+     "alts": [
+      1031,
+      1590,
+      2143
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "katschberg": {
+   "name": "Katschberg – Aineck",
+   "pins": {
+    "katschberg": {
+     "name": "Katschberg",
+     "lat": 47.0594,
+     "lon": 13.6147,
+     "alts": [
+      1644,
+      1930,
+      2211
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "courmayeur": {
+   "name": "Courmayeur",
+   "pins": {
+    "courmayeur": {
+     "name": "Courmayeur",
+     "lat": 45.789,
+     "lon": 6.9624,
+     "alts": [
+      1229,
+      1990,
+      2749
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "la-thuile": {
+   "name": "La Thuile",
+   "pins": {
+    "la-thuile": {
+     "name": "La Thuile",
+     "lat": 45.7114,
+     "lon": 6.9492,
+     "alts": [
+      1462,
+      2040,
+      2608
+     ],
+     "slugs": [
+      "la-thuile"
+     ]
+    }
+   }
+  },
+  "pila": {
+   "name": "Pila",
+   "pins": {
+    "pila": {
+     "name": "Pila",
+     "lat": 45.69,
+     "lon": 7.3115,
+     "alts": [
+      1765,
+      2250,
+      2730
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "monterosa": {
+   "name": "Monterosa Ski",
+   "pins": {
+    "champoluc": {
+     "name": "Champoluc",
+     "lat": 45.8366,
+     "lon": 7.7315,
+     "alts": [
+      1582,
+      2140,
+      2702
+     ],
+     "slugs": []
+    },
+    "gressoney": {
+     "name": "Gressoney-La-Trinité",
+     "lat": 45.8574,
+     "lon": 7.8119,
+     "alts": [
+      1822,
+      2400,
+      2973
+     ],
+     "slugs": []
+    },
+    "alagna": {
+     "name": "Alagna Valsesia",
+     "lat": 45.8533,
+     "lon": 7.9351,
+     "alts": [
+      1207,
+      2120,
+      3030
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "via-lattea": {
+   "name": "Via Lattea",
+   "pins": {
+    "sestriere": {
+     "name": "Sestriere",
+     "lat": 44.956,
+     "lon": 6.8811,
+     "alts": [
+      2023,
+      2400,
+      2786
+     ],
+     "slugs": []
+    },
+    "sauze-doulx": {
+     "name": "Sauze d'Oulx",
+     "lat": 45.0259,
+     "lon": 6.8606,
+     "alts": [
+      1542,
+      2010,
+      2473
+     ],
+     "slugs": []
+    },
+    "sansicario": {
+     "name": "Sansicario",
+     "lat": 44.963,
+     "lon": 6.8186,
+     "alts": [
+      1719,
+      2200,
+      2675
+     ],
+     "slugs": []
+    },
+    "claviere": {
+     "name": "Claviere",
+     "lat": 44.9387,
+     "lon": 6.7518,
+     "alts": [
+      1750,
+      2110,
+      2474
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "bardonecchia": {
+   "name": "Bardonecchia",
+   "pins": {
+    "bardonecchia": {
+     "name": "Bardonecchia",
+     "lat": 45.07,
+     "lon": 6.6961,
+     "alts": [
+      1278,
+      1830,
+      2384
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "limone": {
+   "name": "Limone Piemonte – Riserva Bianca",
+   "pins": {
+    "limone": {
+     "name": "Limone Piemonte",
+     "lat": 44.1983,
+     "lon": 7.5821,
+     "alts": [
+      1052,
+      1550,
+      2056
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "mondole": {
+   "name": "Mondolè Ski",
+   "pins": {
+    "prato-nevoso": {
+     "name": "Prato Nevoso",
+     "lat": 44.2541,
+     "lon": 7.7832,
+     "alts": [
+      1481,
+      1790,
+      2091
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "livigno": {
+   "name": "Livigno",
+   "pins": {
+    "livigno": {
+     "name": "Livigno",
+     "lat": 46.536,
+     "lon": 10.1327,
+     "alts": [
+      1822,
+      2310,
+      2791
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "bormio": {
+   "name": "Bormio",
+   "pins": {
+    "bormio": {
+     "name": "Bormio",
+     "lat": 46.4621,
+     "lon": 10.3724,
+     "alts": [
+      1197,
+      2100,
+      3012
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "santa-caterina": {
+   "name": "Santa Caterina Valfurva",
+   "pins": {
+    "santa-caterina": {
+     "name": "Santa Caterina",
+     "lat": 46.4114,
+     "lon": 10.4963,
+     "alts": [
+      1731,
+      2310,
+      2886
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "tonale": {
+   "name": "Ponte di Legno – Tonale",
+   "pins": {
+    "passo-tonale": {
+     "name": "Passo Tonale",
+     "lat": 46.26,
+     "lon": 10.5832,
+     "alts": [
+      1888,
+      2440,
+      2996
+     ],
+     "slugs": []
+    },
+    "ponte-di-legno": {
+     "name": "Ponte di Legno",
+     "lat": 46.2549,
+     "lon": 10.5118,
+     "alts": [
+      1255,
+      1990,
+      2727
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "aprica": {
+   "name": "Aprica",
+   "pins": {
+    "aprica": {
+     "name": "Aprica",
+     "lat": 46.1517,
+     "lon": 10.1541,
+     "alts": [
+      1178,
+      1720,
+      2255
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "campiglio": {
+   "name": "Campiglio Dolomiti di Brenta",
+   "pins": {
+    "madonna-di-campiglio": {
+     "name": "Madonna di Campiglio",
+     "lat": 46.2303,
+     "lon": 10.8259,
+     "alts": [
+      1522,
+      2020,
+      2511
+     ],
+     "slugs": []
+    },
+    "folgarida": {
+     "name": "Folgarida",
+     "lat": 46.2989,
+     "lon": 10.8669,
+     "alts": [
+      1354,
+      1760,
+      2175
+     ],
+     "slugs": []
+    },
+    "pinzolo": {
+     "name": "Pinzolo",
+     "lat": 46.1635,
+     "lon": 10.7657,
+     "alts": [
+      789,
+      1440,
+      2098
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "paganella": {
+   "name": "Paganella",
+   "pins": {
+    "andalo": {
+     "name": "Andalo",
+     "lat": 46.1636,
+     "lon": 11.0056,
+     "alts": [
+      1030,
+      1580,
+      2124
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "solda": {
+   "name": "Solda",
+   "pins": {
+    "solda": {
+     "name": "Solda",
+     "lat": 46.5168,
+     "lon": 10.5953,
+     "alts": [
+      1896,
+      2550,
+      3212
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "val-senales": {
+   "name": "Val Senales",
+   "pins": {
+    "val-senales": {
+     "name": "Val Senales",
+     "lat": 46.7567,
+     "lon": 10.7831,
+     "alts": [
+      2015,
+      2610,
+      3200
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "val-gardena": {
+   "name": "Val Gardena",
+   "pins": {
+    "selva": {
+     "name": "Selva Gardena",
+     "lat": 46.5533,
+     "lon": 11.7617,
+     "alts": [
+      1563,
+      1930,
+      2294
+     ],
+     "slugs": []
+    },
+    "santa-cristina": {
+     "name": "Santa Cristina",
+     "lat": 46.5566,
+     "lon": 11.7234,
+     "alts": [
+      1389,
+      1950,
+      2504
+     ],
+     "slugs": []
+    },
+    "ortisei": {
+     "name": "Ortisei",
+     "lat": 46.5764,
+     "lon": 11.6751,
+     "alts": [
+      1258,
+      1880,
+      2507
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "alpe-di-siusi": {
+   "name": "Alpe di Siusi",
+   "pins": {
+    "alpe-di-siusi": {
+     "name": "Alpe di Siusi",
+     "lat": 46.5434,
+     "lon": 11.6226,
+     "alts": [
+      1811,
+      2020,
+      2221
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "alta-badia": {
+   "name": "Alta Badia",
+   "pins": {
+    "corvara": {
+     "name": "Corvara",
+     "lat": 46.5487,
+     "lon": 11.8715,
+     "alts": [
+      1537,
+      2030,
+      2526
+     ],
+     "slugs": []
+    },
+    "la-villa": {
+     "name": "La Villa",
+     "lat": 46.581,
+     "lon": 11.9011,
+     "alts": [
+      1420,
+      1750,
+      2077
+     ],
+     "slugs": []
+    },
+    "san-cassiano": {
+     "name": "San Cassiano",
+     "lat": 46.5675,
+     "lon": 11.9377,
+     "alts": [
+      1546,
+      1840,
+      2131
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "arabba-marmolada": {
+   "name": "Arabba – Marmolada",
+   "pins": {
+    "arabba": {
+     "name": "Arabba",
+     "lat": 46.497,
+     "lon": 11.8719,
+     "alts": [
+      1614,
+      2420,
+      3235
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "val-di-fassa": {
+   "name": "Val di Fassa",
+   "pins": {
+    "canazei": {
+     "name": "Canazei",
+     "lat": 46.4745,
+     "lon": 11.7693,
+     "alts": [
+      1440,
+      1940,
+      2435
+     ],
+     "slugs": []
+    },
+    "pozza": {
+     "name": "Pozza di Fassa",
+     "lat": 46.429,
+     "lon": 11.6944,
+     "alts": [
+      1332,
+      1880,
+      2422
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "carezza": {
+   "name": "Carezza",
+   "pins": {
+    "carezza": {
+     "name": "Carezza",
+     "lat": 46.4076,
+     "lon": 11.5924,
+     "alts": [
+      1637,
+      1980,
+      2324
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "latemar": {
+   "name": "Latemar: Obereggen – Pampeago – Predazzo",
+   "pins": {
+    "obereggen": {
+     "name": "Obereggen",
+     "lat": 46.3838,
+     "lon": 11.5272,
+     "alts": [
+      1553,
+      1990,
+      2422
+     ],
+     "slugs": []
+    },
+    "predazzo": {
+     "name": "Predazzo",
+     "lat": 46.3277,
+     "lon": 11.6021,
+     "alts": [
+      1051,
+      1630,
+      2208
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "san-pellegrino": {
+   "name": "San Pellegrino – Falcade",
+   "pins": {
+    "passo-san-pellegrino": {
+     "name": "Passo San Pellegrino",
+     "lat": 46.3791,
+     "lon": 11.7946,
+     "alts": [
+      1914,
+      2210,
+      2513
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "san-martino": {
+   "name": "San Martino di Castrozza – Passo Rolle",
+   "pins": {
+    "san-martino": {
+     "name": "San Martino di Castrozza",
+     "lat": 46.2641,
+     "lon": 11.8052,
+     "alts": [
+      1508,
+      1930,
+      2351
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "kronplatz": {
+   "name": "Kronplatz – Plan de Corones",
+   "pins": {
+    "brunico": {
+     "name": "Brunico",
+     "lat": 46.7721,
+     "lon": 11.9421,
+     "alts": [
+      956,
+      1610,
+      2273
+     ],
+     "slugs": []
+    },
+    "san-vigilio": {
+     "name": "San Vigilio",
+     "lat": 46.7005,
+     "lon": 11.928,
+     "alts": [
+      1184,
+      1620,
+      2064
+     ],
+     "slugs": []
+    },
+    "valdaora": {
+     "name": "Valdaora",
+     "lat": 46.7467,
+     "lon": 12.0107,
+     "alts": [
+      1164,
+      1720,
+      2273
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "3-zinnen": {
+   "name": "3 Zinnen Dolomites",
+   "pins": {
+    "sesto": {
+     "name": "Sesto",
+     "lat": 46.6963,
+     "lon": 12.3539,
+     "alts": [
+      1312,
+      1770,
+      2223
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "cortina": {
+   "name": "Cortina d'Ampezzo",
+   "pins": {
+    "cortina": {
+     "name": "Cortina d'Ampezzo",
+     "lat": 46.538,
+     "lon": 12.1407,
+     "alts": [
+      1228,
+      1980,
+      2739
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "civetta": {
+   "name": "Ski Civetta",
+   "pins": {
+    "alleghe": {
+     "name": "Alleghe",
+     "lat": 46.4052,
+     "lon": 12.0232,
+     "alts": [
+      984,
+      1530,
+      2080
+     ],
+     "slugs": []
+    },
+    "zoldo": {
+     "name": "Val di Zoldo",
+     "lat": 46.3827,
+     "lon": 12.1146,
+     "alts": [
+      1317,
+      1700,
+      2077
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "tarvisio": {
+   "name": "Tarvisio",
+   "pins": {
+    "tarvisio": {
+     "name": "Tarvisio",
+     "lat": 46.5038,
+     "lon": 13.5708,
+     "alts": [
+      749,
+      1260,
+      1774
+     ],
+     "slugs": []
+    }
+   }
+  },
+  "zoncolan": {
+   "name": "Monte Zoncolan",
+   "pins": {
+    "zoncolan": {
+     "name": "Ravascletto",
+     "lat": 46.5207,
+     "lon": 12.9205,
+     "alts": [
+      894,
+      1430,
+      1964
+     ],
+     "slugs": []
+    }
+   }
+  }
+ }
+}
