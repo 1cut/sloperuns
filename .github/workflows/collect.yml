@@ -24,26 +24,40 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # GitHub stores SHA-1 repositories only. Newer Git makes SHA-256 ones unless told otherwise, and a push from
+    # one of those is refused ("the receiving end does not support this repository's hash algorithm").
+    env:
+      GIT_DEFAULT_HASH: sha1
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803   # v6.1.0
         with:
           persist-credentials: false
 
-      # The newest collector among the zip files here, so a zip left behind or uploaded under another name does no harm.
+      # The collector may sit in this repository unpacked (collect.mjs and feeds.json in a folder or at the top) or
+      # still in its zip file, under any name. The newest one found is used, so an older copy left behind does no harm.
       - name: Unpack the collector
         id: unpack
         run: |
-          best=""; bestv=-1
+          version() { sed -n 's/^const VERSION = \([0-9][0-9]*\);.*/\1/p' | head -n 1; }
+          best=""; bestv=-1; kind=""
+          for f in collect.mjs */collect.mjs; do
+            [ -f "$f" ] || continue
+            d=$(dirname "$f")
+            [ -f "$d/feeds.json" ] || continue
+            v=$(version < "$f"); case "$v" in ''|*[!0-9]*) v=0 ;; esac
+            if [ "$v" -gt "$bestv" ]; then best="$d"; bestv="$v"; kind="folder"; fi
+          done
           for z in *.zip; do
             [ -f "$z" ] || continue
             unzip -l "$z" 'sloperuns/collect.mjs' > /dev/null 2>&1 || continue
-            v=$(unzip -p "$z" 'sloperuns/collect.mjs' 2>/dev/null | sed -n 's/^const VERSION = \([0-9][0-9]*\);.*/\1/p' | head -n 1)
-            case "$v" in ''|*[!0-9]*) v=0 ;; esac
-            if [ "$v" -gt "$bestv" ]; then best="$z"; bestv="$v"; fi
+            v=$(unzip -p "$z" 'sloperuns/collect.mjs' 2>/dev/null | version); case "$v" in ''|*[!0-9]*) v=0 ;; esac
+            if [ "$v" -gt "$bestv" ]; then best="$z"; bestv="$v"; kind="zip"; fi
           done
-          if [ -z "$best" ]; then echo "no zip file holding sloperuns/collect.mjs was found in the repository"; exit 1; fi
-          echo "using $best (collector version $bestv)"
-          unzip -o -q -j "$best" 'sloperuns/collect.mjs' 'sloperuns/feeds.json'
+          if [ -z "$best" ]; then echo "no collector found: neither collect.mjs with feeds.json in a folder, nor a zip file holding sloperuns/collect.mjs"; exit 1; fi
+          echo "using the collector in the $kind $best (version $bestv)"
+          rm -rf "$RUNNER_TEMP/collector" "$RUNNER_TEMP/last" && mkdir -p "$RUNNER_TEMP/collector"
+          if [ "$kind" = "zip" ]; then unzip -o -q -j "$best" 'sloperuns/collect.mjs' 'sloperuns/feeds.json' -d "$RUNNER_TEMP/collector"
+          else cp "$best/collect.mjs" "$best/feeds.json" "$RUNNER_TEMP/collector/"; fi
           echo "version=$bestv" >> "$GITHUB_OUTPUT"
 
       - name: Bring back the last data
@@ -55,14 +69,16 @@ jobs:
           echo "::add-mask::$cred"
           auth="AUTHORIZATION: basic $cred"
           url="https://github.com/${GITHUB_REPOSITORY}.git"
+          cd "$RUNNER_TEMP/collector"
           mkdir -p live
           set +e
           git -c "http.https://github.com/.extraheader=$auth" ls-remote --exit-code --heads "$url" live > /dev/null
           found=$?
           set -e
           if [ "$found" -eq 0 ]; then
-            git -c "http.https://github.com/.extraheader=$auth" fetch --quiet --depth=1 "$url" live
-            git archive FETCH_HEAD | tar -x -C live
+            git init --quiet --object-format=sha1 "$RUNNER_TEMP/last"
+            git -C "$RUNNER_TEMP/last" -c "http.https://github.com/.extraheader=$auth" fetch --quiet --depth=1 "$url" live
+            git -C "$RUNNER_TEMP/last" archive FETCH_HEAD | tar -x -C live
           elif [ "$found" -ne 2 ]; then
             echo "could not read the live branch (git ls-remote exit $found)"; exit 1
           fi
@@ -70,9 +86,11 @@ jobs:
       # The collector gets no token: it only reads two public services and writes files.
       - name: Collect
         id: collect
+        timeout-minutes: 10
         env:
           LISTS: ${{ inputs.lists }}
         run: |
+          cd "$RUNNER_TEMP/collector"
           set +e
           if [ "$LISTS" = "true" ]; then node collect.mjs --lists > run.log 2>&1; else node collect.mjs > run.log 2>&1; fi
           code=$?
@@ -92,10 +110,10 @@ jobs:
           echo "::add-mask::$cred"
           auth="AUTHORIZATION: basic $cred"
           rm -rf "$RUNNER_TEMP/log" && mkdir -p "$RUNNER_TEMP/log"
-          if [ -f run.log ]; then tail -c 200000 run.log > "$RUNNER_TEMP/log/run.log"; else echo "the collector did not start" > "$RUNNER_TEMP/log/run.log"; fi
+          if [ -f "$RUNNER_TEMP/collector/run.log" ]; then tail -c 200000 "$RUNNER_TEMP/collector/run.log" > "$RUNNER_TEMP/log/run.log"; else echo "the collector did not start" > "$RUNNER_TEMP/log/run.log"; fi
           echo "run $GITHUB_RUN_NUMBER, $GITHUB_EVENT_NAME, $(date -u +%Y-%m-%dT%H:%MZ), collector version ${VERSION:-none}, collector exit ${CODE:-none}, steps: $STEPS, $(node --version)" > "$RUNNER_TEMP/log/about.txt"
           cd "$RUNNER_TEMP/log"
-          git init --quiet --initial-branch=log
+          git init --quiet --object-format=sha1 --initial-branch=log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
@@ -113,8 +131,9 @@ jobs:
           cred=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           echo "::add-mask::$cred"
           auth="AUTHORIZATION: basic $cred"
-          cd live
-          git init --quiet --initial-branch=live
+          cd "$RUNNER_TEMP/collector/live"
+          rm -rf .git
+          git init --quiet --object-format=sha1 --initial-branch=live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
