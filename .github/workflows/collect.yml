@@ -1,12 +1,15 @@
 name: Collect live data
 
+# Once a day, just after the resort bulletins refresh at 14:00 UTC, and on demand from the Actions tab.
+# The collector lives in a zip file in this repository. Its result replaces the single commit on the "live"
+# branch, and what it printed goes to the "log" branch, so a failed run can be read without signing in.
 on:
   schedule:
     - cron: '7 14 * * *'
   workflow_dispatch:
     inputs:
       lists:
-        description: 'Take the lift and piste lists whatever their time stamp (for a first test in the evening)'
+        description: 'Take the lift and piste lists whatever their time stamp (for a test outside lift hours)'
         type: boolean
         default: false
 
@@ -20,20 +23,37 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803   # v6.1.0
         with:
           persist-credentials: false
 
+      # The newest collector among the zip files here, so a zip left behind or uploaded under another name does no harm.
       - name: Unpack the collector
-        run: unzip -o -q -j sloperuns-collector.zip sloperuns/collect.mjs sloperuns/feeds.json
+        id: unpack
+        run: |
+          best=""; bestv=-1
+          for z in *.zip; do
+            [ -f "$z" ] || continue
+            unzip -l "$z" 'sloperuns/collect.mjs' > /dev/null 2>&1 || continue
+            v=$(unzip -p "$z" 'sloperuns/collect.mjs' 2>/dev/null | sed -n 's/^const VERSION = \([0-9][0-9]*\);.*/\1/p' | head -n 1)
+            case "$v" in ''|*[!0-9]*) v=0 ;; esac
+            if [ "$v" -gt "$bestv" ]; then best="$z"; bestv="$v"; fi
+          done
+          if [ -z "$best" ]; then echo "no zip file holding sloperuns/collect.mjs was found in the repository"; exit 1; fi
+          echo "using $best (collector version $bestv)"
+          unzip -o -q -j "$best" 'sloperuns/collect.mjs' 'sloperuns/feeds.json'
+          echo "version=$bestv" >> "$GITHUB_OUTPUT"
 
       - name: Bring back the last data
+        id: restore
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          cred=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$cred"
+          auth="AUTHORIZATION: basic $cred"
           url="https://github.com/${GITHUB_REPOSITORY}.git"
           mkdir -p live
           set +e
@@ -47,17 +67,52 @@ jobs:
             echo "could not read the live branch (git ls-remote exit $found)"; exit 1
           fi
 
+      # The collector gets no token: it only reads two public services and writes files.
       - name: Collect
+        id: collect
         env:
           LISTS: ${{ inputs.lists }}
         run: |
-          if [ "$LISTS" = "true" ]; then node collect.mjs --lists; else node collect.mjs; fi
+          set +e
+          if [ "$LISTS" = "true" ]; then node collect.mjs --lists > run.log 2>&1; else node collect.mjs > run.log 2>&1; fi
+          code=$?
+          set -e
+          cat run.log
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the log on the log branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.collect.outputs.code }}
+          VERSION: ${{ steps.unpack.outputs.version }}
+          STEPS: "unpack ${{ steps.unpack.outcome }}, last data ${{ steps.restore.outcome }}, collect ${{ steps.collect.outcome }}"
+        run: |
+          cred=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$cred"
+          auth="AUTHORIZATION: basic $cred"
+          rm -rf "$RUNNER_TEMP/log" && mkdir -p "$RUNNER_TEMP/log"
+          if [ -f run.log ]; then tail -c 200000 run.log > "$RUNNER_TEMP/log/run.log"; else echo "the collector did not start" > "$RUNNER_TEMP/log/run.log"; fi
+          echo "run $GITHUB_RUN_NUMBER, $GITHUB_EVENT_NAME, $(date -u +%Y-%m-%dT%H:%MZ), collector version ${VERSION:-none}, collector exit ${CODE:-none}, steps: $STEPS, $(node --version)" > "$RUNNER_TEMP/log/about.txt"
+          cd "$RUNNER_TEMP/log"
+          git init --quiet --initial-branch=log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit --quiet -m "Log of run $GITHUB_RUN_NUMBER"
+          git -c "http.https://github.com/.extraheader=$auth" push --quiet --force "https://github.com/${GITHUB_REPOSITORY}.git" log
+
+      - name: Stop if the collector failed
+        if: steps.collect.outputs.code != '0'
+        run: exit 1
 
       - name: Publish to the live branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          cred=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$cred"
+          auth="AUTHORIZATION: basic $cred"
           cd live
           git init --quiet --initial-branch=live
           git config user.name "github-actions[bot]"
