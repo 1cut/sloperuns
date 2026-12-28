@@ -24,10 +24,9 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # GitHub stores SHA-1 repositories only. Newer Git makes SHA-256 ones unless told otherwise, and a push from
-    # one of those is refused ("the receiving end does not support this repository's hash algorithm").
-    env:
-      GIT_DEFAULT_HASH: sha1
+    # A repository made here to carry the results has to use the same hash format as this repository (SHA-1 or
+    # SHA-256), or its push is refused: "the receiving end does not support this repository's hash algorithm".
+    # Each step that makes one asks the checkout which format that is.
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803   # v6.1.0
         with:
@@ -76,7 +75,8 @@ jobs:
           found=$?
           set -e
           if [ "$found" -eq 0 ]; then
-            git init --quiet --object-format=sha1 "$RUNNER_TEMP/last"
+            fmt=$(git -C "$GITHUB_WORKSPACE" rev-parse --show-object-format 2>/dev/null || echo sha1)
+            git init --quiet --object-format="$fmt" "$RUNNER_TEMP/last"
             git -C "$RUNNER_TEMP/last" -c "http.https://github.com/.extraheader=$auth" fetch --quiet --depth=1 "$url" live
             git -C "$RUNNER_TEMP/last" archive FETCH_HEAD | tar -x -C live
           elif [ "$found" -ne 2 ]; then
@@ -111,9 +111,10 @@ jobs:
           auth="AUTHORIZATION: basic $cred"
           rm -rf "$RUNNER_TEMP/log" && mkdir -p "$RUNNER_TEMP/log"
           if [ -f "$RUNNER_TEMP/collector/run.log" ]; then tail -c 200000 "$RUNNER_TEMP/collector/run.log" > "$RUNNER_TEMP/log/run.log"; else echo "the collector did not start" > "$RUNNER_TEMP/log/run.log"; fi
-          echo "run $GITHUB_RUN_NUMBER, $GITHUB_EVENT_NAME, $(date -u +%Y-%m-%dT%H:%MZ), collector version ${VERSION:-none}, collector exit ${CODE:-none}, steps: $STEPS, $(node --version)" > "$RUNNER_TEMP/log/about.txt"
+          echo "run $GITHUB_RUN_NUMBER, $GITHUB_EVENT_NAME, $(date -u +%Y-%m-%dT%H:%MZ), collector version ${VERSION:-none}, collector exit ${CODE:-none}, steps: $STEPS, $(node --version), $(git --version), $(git -C "$GITHUB_WORKSPACE" rev-parse --show-object-format 2>/dev/null)" > "$RUNNER_TEMP/log/about.txt"
+          fmt=$(git -C "$GITHUB_WORKSPACE" rev-parse --show-object-format 2>/dev/null || echo sha1)
           cd "$RUNNER_TEMP/log"
-          git init --quiet --object-format=sha1 --initial-branch=log
+          git init --quiet --object-format="$fmt" --initial-branch=log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
@@ -131,9 +132,10 @@ jobs:
           cred=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           echo "::add-mask::$cred"
           auth="AUTHORIZATION: basic $cred"
+          fmt=$(git -C "$GITHUB_WORKSPACE" rev-parse --show-object-format 2>/dev/null || echo sha1)
           cd "$RUNNER_TEMP/collector/live"
           rm -rf .git
-          git init --quiet --object-format=sha1 --initial-branch=live
+          git init --quiet --object-format="$fmt" --initial-branch=live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
