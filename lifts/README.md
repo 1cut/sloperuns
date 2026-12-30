@@ -6,7 +6,10 @@ https://raw.githubusercontent.com/1cut/sloperuns/open-lifts/lifts.json
 
 - **Source:** LiftRadar, https://liftradar.eu, under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed here: its
   resorts are added up to the app's ski areas, and left out where they do not match.
-- **`areas.json`** says which LiftRadar resorts make up an area, and how many lifts the app's map has there.
+- **Published: France only,** since 30 December 2026 (`COUNTRIES` in `lifts.mjs`). Another country is added there once the app
+  opens it and its sources allow it. Nothing that LiftRadar has from infosnow, whose terms forbid passing it on without
+  written permission, is published for any country (`BARRED`); most Swiss lists come from there.
+- **`areas.json`** has all four countries and says which LiftRadar resorts make up an area, and how many lifts the app's map has there.
 - **What is left out:** an area where a resort has no report, where the report is older than 36 hours, or whose number of
   lifts is more than a quarter (and more than three lifts) away from the map's; and one whose resorts were read on
   different days. Each run prints which and why.

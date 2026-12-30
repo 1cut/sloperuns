@@ -1,4 +1,4 @@
-import test from 'node:test'; import assert from 'node:assert/strict'; import { count } from './lifts.mjs';
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { count, published } from './lifts.mjs';
 const now = Date.parse('2026-12-30T08:00:00Z'), r = (id, open, total, more = {}) => ({country: 'fr', id, status: 'open', checked_at: '2026-12-30T08:24:46.12+01:00', lifts: {open, total}, ...more});
 const one = (resorts, lifts = 10, from = ['fr/a']) => { const {out, left} = count({resorts}, {x: {lifts, from}}, now); return out.x ?? left.x; };
 test('one resort', () => assert.deepEqual(one([r('a', 9, 10)]), {open: 9, total: 10, read: '2026-12-30T07:24:46Z'}));
@@ -12,5 +12,15 @@ test('nothing is guessed', () => {
   assert.match(one([r('a', 9, 10, {checked_at: '2026-12-28T08:00:00Z'})]), /was read/);
   assert.match(one([r('a', 9, 10, {checked_at: 'soon'})]), /was read/);
   assert.match(one([r('a', 9, 14)]), /on the map/); assert.equal(one([r('a', 9, 13)]).total, 13);
+});
+test('their words stay on one line', () => assert.doesNotMatch(one([r('a', 9, 10, {checked_at: 'x\n::error::y'})]), /\n/));
+test('nothing from infosnow is passed on', () => {
+  for (const more of [{sources: ['https://infosnow.ch/']}, {sources: ['https://www.infosnow.ch']}, {source_details: {conditions: [{url: 'https://infosnow.ch/x'}]}}]) assert.match(one([r('a', 9, 10, more)]), /may not be passed on/);
+  assert.equal(one([r('a', 9, 10, {sources: ['https://www.lumiplan.com/']})]).open, 9);
+});
+test('only France is published', () => {
+  const all = JSON.parse(fs.readFileSync(new URL('./areas.json', import.meta.url), 'utf8')), left = published(all);
+  assert.equal(Object.keys(left).length, 46); assert.ok(Object.values(left).every(a => a.from.every(name => name.startsWith('fr/'))));
+  assert.deepEqual(published({x: {lifts: 3, from: ['fr/a', 'ch/b']}}), {});
 });
 test('a list that is not one', () => { for (const l of [null, {}, {resorts: 'x'}, {resorts: [null, 7]}]) assert.deepEqual(count(l, {x: {lifts: 3, from: ['fr/a']}}, now).out, {}); });
