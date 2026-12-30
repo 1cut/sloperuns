@@ -23,7 +23,7 @@ test('nothing from infosnow is passed on', () => {
 });
 test('only France is published', () => {
   const all = JSON.parse(fs.readFileSync(new URL('./areas.json', import.meta.url), 'utf8')), left = published(all);
-  assert.equal(Object.keys(left).length, 46); assert.ok(Object.values(left).every(a => a.from.every(name => name.startsWith('fr/'))));
+  assert.equal(Object.keys(left).length, 70); assert.ok(Object.values(left).every(a => a.from.every(name => name.startsWith('fr/'))));
   assert.deepEqual(published({x: {lifts: 3, from: ['fr/a', 'ch/b']}}), {});
 });
 test('a list that is not one', () => { for (const l of [null, {}, {resorts: 'x'}, {resorts: [null, 7]}]) assert.deepEqual(count(l, {x: {lifts: 3, from: ['fr/a']}}, now).out, {}); });
