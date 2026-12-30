@@ -3,11 +3,16 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 
 const SOURCE = 'https://liftradar.eu/json/index.json';       // CC BY 4.0, to be read at most once an hour
-const CREDIT = {name: 'LiftRadar (liftradar.eu)', link: 'https://liftradar.eu', note: 'CC BY 4.0, adapted. LiftRadar draws on Lumiplan, Intermaps, infosnow and the resorts.'};
-const FEWEST = 60;                                            // fewer areas than this: something is wrong with the list, so keep the last file
+const CREDIT = {name: 'LiftRadar (liftradar.eu)', link: 'https://liftradar.eu', note: 'CC BY 4.0, adapted. LiftRadar draws on Lumiplan, Intermaps and the resorts.'};
+const COUNTRIES = ['fr'];                                     // the countries whose counts are published: the ones that are open in the app
+const BARRED = /(^|[./])infosnow\.ch/;                        // its terms forbid passing its figures on without written permission (30 December 2026)
+const FEWEST = 25;                                            // fewer areas than this: something is wrong with the list, so keep the last file
 
 const day = at => new Date(at).toLocaleDateString('en-CA', {timeZone: 'Europe/Paris'});
 const whole = (n, min) => Number.isInteger(n) && n >= min && n < 1000;
+
+/** The areas that lie in those countries with all of their resorts. */
+export const published = areas => Object.fromEntries(Object.entries(areas).filter(([, {from}]) => from.every(name => COUNTRIES.includes(name.split('/')[0]))));
 
 export function count(list, areas, now) {
   const by = new Map((Array.isArray(list?.resorts) ? list.resorts : []).map(r => [`${r?.country}/${r?.id}`, r]));
@@ -17,8 +22,9 @@ export function count(list, areas, now) {
     for (const name of from) {
       const r = by.get(name), at = Date.parse(r?.checked_at);
       if (!r) why ||= `${name} is not in the list`;
+      else if (BARRED.test(JSON.stringify([r.sources, r.source_details]))) why ||= `${name} comes from a source that may not be passed on`;
       else if (!['open', 'closed'].includes(r.status) || !whole(r.lifts?.total, 1) || !whole(r.lifts?.open, 0) || r.lifts.open > r.lifts.total) why ||= `no count for ${name}`;
-      else if (!(at > now - 36 * 3600e3 && at < now + 3600e3)) why ||= `${name} was read ${r.checked_at}`;
+      else if (!(at > now - 36 * 3600e3 && at < now + 3600e3)) why ||= `${name} was read ${JSON.stringify(String(r.checked_at).slice(0, 40))}`;      // (theirs: a line break in it could give GitHub's log an order)
       else { open += r.lifts.open; total += r.lifts.total; read = Math.min(read, at); last = Math.max(last, at); }
     }
     // half of it from today and half from yesterday was never true at any moment
@@ -31,7 +37,7 @@ export function count(list, areas, now) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [,, folder, file] = process.argv, areas = JSON.parse(fs.readFileSync(new URL('./areas.json', import.meta.url), 'utf8'));
+  const [,, folder, file] = process.argv, areas = published(JSON.parse(fs.readFileSync(new URL('./areas.json', import.meta.url), 'utf8')));
   let text;
   if (file) text = fs.readFileSync(file, 'utf8');
   else {
