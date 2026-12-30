@@ -15,9 +15,14 @@ test('a file that has changed stops the run', async () => {
   await assert.rejects(lastDay(['massif;date']), /columns/); await assert.rejects(lastDay([H]), /empty/); await assert.rejects(lastDay([]), /empty/);
   for (const bad of ['-3', '', '12.5', 'x', '9000']) await assert.rejects(lastDay([H, row(2, 20261229, 1200, bad)]), /not a depth/);
 });
+test('their words give GitHub no orders', async () => {
+  for (const bad of ['##[error]x', '::error::x', 'x\r::error::x']) for (const lines of [[bad], [H, row(2, 20261229, 1200, bad)]])
+    await assert.rejects(lastDay(lines), e => /error/.test(e.message) && !/##\[|::|[\r\n]/.test(e.message));
+});
 test('figures that cannot be right are not published', () => {
   const at = (day, high, now) => doubt({day, depth: {'3/3000': high}}, Date.parse(now));
   assert.equal(at('2026-12-31', 201, '2027-01-02T05:00:00Z'), ''); assert.equal(at('2026-07-10', 0, '2026-07-11T05:00:00Z'), '');
+  for (const day of ['2026-99-99', '2026-12-32', '2026-02-30', '0000-00-00']) assert.match(at(day, 201, '2026-03-03T05:00:00Z'), /not a day/);
   assert.match(at('2027-01-15', 201, '2027-01-02T05:00:00Z'), /to come/); assert.match(at('2026-12-31', 201, '2027-01-06T05:00:00Z'), /too old/);
   for (const high of [0, 2, undefined]) assert.match(at('2027-02-01', high, '2027-02-02T05:00:00Z'), /Mont-Blanc/);
 });
