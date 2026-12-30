@@ -1,0 +1,47 @@
+name: Snow by altitude
+
+# Météo-France's file of the day before was there at 03:33 UTC on 30 December 2026. Twice, in case a run is late or skipped.
+# The result replaces the single commit on the "snow" branch. It has nothing to do with the other jobs and their branches.
+# A failed run leaves the last file as it is.
+on:
+  schedule:
+    - cron: '17 5 * * *'
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snow
+  cancel-in-progress: false
+
+jobs:
+  snow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803   # v6.1.0
+        with:
+          persist-credentials: false
+
+      # It gets no token: it only reads one public file and writes one file.
+      - name: Read
+        run: node snow/snow.mjs "$RUNNER_TEMP/snow"
+
+      # (the new repository has to use the same hash format as this one, or the push is refused)
+      - name: Publish to the snow branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cred=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$cred"
+          fmt=$(git -C "$GITHUB_WORKSPACE" rev-parse --show-object-format 2>/dev/null || echo sha1)
+          cd "$RUNNER_TEMP/snow"
+          rm -rf .git
+          git init --quiet --object-format="$fmt" --initial-branch=snow
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snow.json
+          git commit --quiet -m "Snow by altitude $(date -u +%Y-%m-%dT%H:%MZ)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $cred" push --quiet --force "https://github.com/${GITHUB_REPOSITORY}.git" snow
