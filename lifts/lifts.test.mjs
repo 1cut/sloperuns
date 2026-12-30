@@ -13,7 +13,10 @@ test('nothing is guessed', () => {
   assert.match(one([r('a', 9, 10, {checked_at: 'soon'})]), /was read/);
   assert.match(one([r('a', 9, 14)]), /on the map/); assert.equal(one([r('a', 9, 13)]).total, 13);
 });
-test('their words stay on one line', () => assert.doesNotMatch(one([r('a', 9, 10, {checked_at: 'x\n::error::y'})]), /\n/));
+test('their words give GitHub no orders', () => {
+  for (const checked_at of ['x\n::error::y', '##[error]y', 'x\r::error::y', ['##[error]y']]) { const said = one([r('a', 9, 10, {checked_at})]); assert.match(said, /was read .*error/); assert.doesNotMatch(said, /##\[|::|[\r\n]/); }
+  assert.match(one([r('a', 9, 10, {checked_at: '2026-12-28T08:24:46.12+01:00'})]), /was read 2026-12-28T08:24:46\.12\+01:00$/);      // a real time stays readable
+});
 test('nothing from infosnow is passed on', () => {
   for (const more of [{sources: ['https://infosnow.ch/']}, {sources: ['https://www.infosnow.ch']}, {source_details: {conditions: [{url: 'https://infosnow.ch/x'}]}}]) assert.match(one([r('a', 9, 10, more)]), /may not be passed on/);
   assert.equal(one([r('a', 9, 10, {sources: ['https://www.lumiplan.com/']})]).open, 9);

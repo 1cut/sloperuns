@@ -9,6 +9,7 @@ const BARRED = /(^|[./])infosnow\.ch/;                        // its terms forbi
 const FEWEST = 25;                                            // fewer areas than this: something is wrong with the list, so keep the last file
 
 const day = at => new Date(at).toLocaleDateString('en-CA', {timeZone: 'Europe/Paris'});
+const plain = theirs => String(theirs).slice(0, 40).replace(/[^\w:+. -]|:(?=:)/g, '?');     // for the log: GitHub takes ::this:: or ##[this] in it for an order
 const whole = (n, min) => Number.isInteger(n) && n >= min && n < 1000;
 
 /** The areas that lie in those countries with all of their resorts. */
@@ -24,7 +25,7 @@ export function count(list, areas, now) {
       if (!r) why ||= `${name} is not in the list`;
       else if (BARRED.test(JSON.stringify([r.sources, r.source_details]))) why ||= `${name} comes from a source that may not be passed on`;
       else if (!['open', 'closed'].includes(r.status) || !whole(r.lifts?.total, 1) || !whole(r.lifts?.open, 0) || r.lifts.open > r.lifts.total) why ||= `no count for ${name}`;
-      else if (!(at > now - 36 * 3600e3 && at < now + 3600e3)) why ||= `${name} was read ${JSON.stringify(String(r.checked_at).slice(0, 40))}`;      // (theirs: a line break in it could give GitHub's log an order)
+      else if (!(at > now - 36 * 3600e3 && at < now + 3600e3)) why ||= `${name} was read ${plain(r.checked_at)}`;
       else { open += r.lifts.open; total += r.lifts.total; read = Math.min(read, at); last = Math.max(last, at); }
     }
     // half of it from today and half from yesterday was never true at any moment

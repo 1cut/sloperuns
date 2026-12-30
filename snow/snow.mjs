@@ -7,18 +7,19 @@ const SOURCE = year => `https://meteofrance.s3.sbg.io.cloud.ovh.net/data/REF_CC/
 const CREDIT = {name: 'Météo-France', link: 'https://www.data.gouv.fr/datasets/donnees-de-modele-de-simulation-nivologique', note: 'Licence Ouverte 2.0. Snow model figures, picked and rearranged; not an official Météo-France product.'};
 const HEAD = 'num_massif;dat;altitude;exposition;pente;neigetot;equivalent_eau;ecoulement';
 const OLDEST = 4;                                             // days: an older file is not worth publishing
+const plain = text => text.slice(0, 120).replace(/[^\w;., -]/g, '?');     // theirs, for the log: GitHub takes ::this:: or ##[this] in it for an order
 const FLAT = '-1', MOST = 2000;                                // flat ground; more than 20 m of snow is a fault
 
 // the last day in the file, on flat ground: {day: '2026-12-29', depth: {'2/1200': 20}}
 export async function lastDay(lines) {
   let head = true, day = '', depth = {};
   for await (const line of lines) {
-    if (head) { if (line.trim() !== HEAD) throw new Error(`the columns have changed: ${line.slice(0, 120)}`); head = false; continue; }
+    if (head) { if (line.trim() !== HEAD) throw new Error(`the columns have changed: ${plain(line)}`); head = false; continue; }
     const [massif, dat, alt, facing, slope, snow] = line.split(';');
     if (!/^\d{8}$/.test(dat ?? '') || dat < day) continue;
     if (dat > day) { day = dat; depth = {}; }
     if (facing !== FLAT || slope !== '0') continue;
-    if (!/^\d{1,4}$/.test(snow) || +snow > MOST) throw new Error(`not a depth: ${line.slice(0, 120)}`);
+    if (!/^\d{1,4}$/.test(snow) || +snow > MOST) throw new Error(`not a depth: ${plain(line)}`);
     depth[`${massif}/${alt}`] = +snow;
   }
   if (!day) throw new Error('the file is empty');
@@ -39,9 +40,10 @@ export function byArea({depth}, areas) {
   return {out, left};
 }
 
-// what a sound file never shows: a day to come, or almost no snow at 3000 m by Mont Blanc in January to April (146 cm was the least in 2024 to 2026)
+// what a sound file never shows: a day that doesn't exist or is still to come, or almost no snow at 3000 m by Mont Blanc in January to April (146 cm was the least in 2024 to 2026)
 export function doubt({day, depth}, now) {
   const old = age(day, now), month = +day.slice(5, 7), high = depth['3/3000'];
+  if (Number.isNaN(old) || !new Date(`${day}T00:00:00Z`).toISOString().startsWith(day)) return `${day} is not a day`;      // (99 December, 30 February)
   if (old < 0) return `the figures are of ${day}, which is still to come`;
   if (old > OLDEST) return `the figures are of ${day}, too old`;
   return month <= 4 && !(high >= 50) ? `${high} cm at 3000 m in the Mont-Blanc group in winter` : '';
