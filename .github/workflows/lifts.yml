@@ -1,0 +1,49 @@
+name: Open lifts
+
+# After LiftRadar's own updates (about 08:20, 09:40 and 13:40 in the Alps), and once more in case a run is skipped. Two
+# hours or so apart: GitHub starts some runs late, and LiftRadar asks for at most one read an hour. The result replaces the single commit on the "open-lifts"
+# branch. It has nothing to do with collect.yml and its branches. A failed run leaves the last file as it is.
+on:
+  schedule:
+    - cron: '43 7 * * *'
+    - cron: '43 9 * * *'
+    - cron: '3 13 * * *'
+    - cron: '13 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: open-lifts
+  cancel-in-progress: false
+
+jobs:
+  lifts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803   # v6.1.0
+        with:
+          persist-credentials: false
+
+      # It gets no token: it only reads one public list and writes one file.
+      - name: Count
+        run: node lifts/lifts.mjs "$RUNNER_TEMP/open-lifts"
+
+      # (the new repository has to use the same hash format as this one, or the push is refused)
+      - name: Publish to the open-lifts branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cred=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$cred"
+          fmt=$(git -C "$GITHUB_WORKSPACE" rev-parse --show-object-format 2>/dev/null || echo sha1)
+          cd "$RUNNER_TEMP/open-lifts"
+          rm -rf .git
+          git init --quiet --object-format="$fmt" --initial-branch=open-lifts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lifts.json
+          git commit --quiet -m "Open lifts $(date -u +%Y-%m-%dT%H:%MZ)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $cred" push --quiet --force "https://github.com/${GITHUB_REPOSITORY}.git" open-lifts
