@@ -1,12 +1,14 @@
 name: Snow by altitude
 
-# Météo-France's file of the day before was there at 03:33 UTC on 30 December 2026. Twice, in case a run is late or skipped.
+# Météo-France's file of the day before is there about 03:35 UTC. GitHub starts these runs late: on 31 December 2026 both came
+# nearly eight hours after their time. So the night's four are three hours apart: on time or up to ten hours late, one of them
+# comes between the file and 06:40 UTC. The one at 09:17 is for a day when the others are skipped. A run before the file is
+# there writes the same figures again.
 # The result replaces the single commit on the "snow" branch. It has nothing to do with the other jobs and their branches.
 # A failed run leaves the last file as it is.
 on:
   schedule:
-    - cron: '17 5 * * *'
-    - cron: '17 9 * * *'
+    - cron: '17 2,5,9,20,23 * * *'
   workflow_dispatch:
 
 permissions:

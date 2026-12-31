@@ -1,7 +1,7 @@
 # Snow by altitude
 
 How deep the natural snow is in each French ski area of the app, every 300 m. `.github/workflows/snow.yml` runs `snow.mjs`
-twice a day and puts the result, one small file, on the branch `snow`.
+five times a day and puts the result, one small file, on the branch `snow`.
 
 - **Source:** Météo-France's snow model, https://www.data.gouv.fr/datasets/donnees-de-modele-de-simulation-nivologique, under
   Licence Ouverte 2.0. Name the source and the date wherever the figures are shown, without suggesting that Météo-France
