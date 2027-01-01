@@ -1,0 +1,8 @@
+node v24.24.0, 145 areas, 648 forecast points, 2027-01-01T21:17:05.649Z
+forecast batch 3 failed: fetch failed
+forecast batch 6 failed: fetch failed
+forecast batch 9 failed: fetch failed
+forecast: 468 of 648 points answered
+bulletin time stamps, UTC (month-day hour x bulletins): 01-01 21h x66, no stamp x24
+bulletins with a winter lift list: 62, of them stamped in lift hours: 0; lift statuses over all bulletins: scheduled 834, closed 743, on_hold 170, open 119, out_of_period 50, delayed 23
+145 areas, 216 villages: forecast for 156, snow depths for 42, lift and piste lists for 48 (90 of 90 bulletins answered; no lists taken this time (their time stamp is outside lift hours, or it is out of season): the last ones stay)
