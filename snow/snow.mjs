@@ -54,7 +54,7 @@ export const age = (day, now) => Math.floor((now - Date.parse(`${day}T00:00:00Z`
 async function open(now) {                                    // one file a year: on 1 January the last figures are still in the old one
   const year = new Date(now - 864e5).getUTCFullYear();
   for (const y of [year, year - 1]) {
-    const r = await fetch(SOURCE(y), {headers: {'user-agent': 'snow-by-altitude/1 (twice a day)'}, signal: AbortSignal.timeout(180000)});
+    const r = await fetch(SOURCE(y), {headers: {'user-agent': 'snow-by-altitude/1 (five times a day)'}, signal: AbortSignal.timeout(180000)});
     if (r.ok) return Readable.fromWeb(r.body);
     await r.body?.cancel(); console.log(`${SOURCE(y)} answered ${r.status}`);
     if (r.status !== 404) break;                              // only a file that isn't there yet sends us to the old year
