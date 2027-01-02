@@ -77,5 +77,16 @@
  "auron": {"massif": 22, "name": "Haut-Var et Haut-Verdon", "low": 1597, "high": 2445},
  "isola-2000": {"massif": 23, "name": "Mercantour", "low": 1827, "high": 2601},
  "valberg": {"massif": 22, "name": "Haut-Var et Haut-Verdon", "low": 1414, "high": 2025},
- "roubion": {"massif": 22, "name": "Haut-Var et Haut-Verdon", "low": 1421, "high": 1908}
+ "roubion": {"massif": 22, "name": "Haut-Var et Haut-Verdon", "low": 1421, "high": 1908},
+ "abondance": {"massif": 1, "name": "Chablais", "low": 920, "high": 1689},
+ "arvieux": {"massif": 17, "name": "Queyras", "low": 1692, "high": 2106},
+ "chaillol": {"massif": 19, "name": "Champsaur", "low": 1456, "high": 1932},
+ "la-colmiane": {"massif": 23, "name": "Mercantour", "low": 1431, "high": 1786},
+ "laye": {"massif": 18, "name": "Dévoluy", "low": 1301, "high": 1831},
+ "le-chazelet": {"massif": 12, "name": "Grandes-Rousses", "low": 1729, "high": 2159},
+ "meaudre": {"massif": 14, "name": "Vercors", "low": 1003, "high": 1573},
+ "plaine-joux": {"massif": 3, "name": "Mont-Blanc", "low": 1329, "high": 1727},
+ "reallon": {"massif": 20, "name": "Embrunais-Parpaillon", "low": 1553, "high": 2112},
+ "saint-leger-les-melezes": {"massif": 19, "name": "Champsaur", "low": 1263, "high": 1984},
+ "savoie-grand-revard": {"massif": 4, "name": "Bauges", "low": 1275, "high": 1548}
 }
